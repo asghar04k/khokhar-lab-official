@@ -29,6 +29,20 @@ export const news: NewsItem[] = [
     tag: "Award",
   },
   {
+    date: "2026-11",
+    title: "Sushi night!",
+    body: "The lab headed out for an all-you-can-eat sushi dinner at Hanata. A great turnout, and a well-earned sushi coma.",
+    tag: "Event",
+    image: "/images/gallery/sushi-night-2026.jpg",
+  },
+  {
+    date: "2026-10",
+    title: "Hayley receives a Young Investigator Grant",
+    body: "Schulich News featured Dr. Hayley Thorpe's Young Investigator Grant, which supports her research untangling the genetic links between cannabis use and schizophrenia. So proud of you, Hayley!",
+    tag: "Award",
+    link: { label: "Schulich News", href: "https://www.schulich.uwo.ca/about/news/" },
+  },
+  {
     date: "2026-07",
     title: "Jibran takes on two new leadership roles",
     body: "Dr. Khokhar became an Associate Director of the Western Institute for Neuroscience and Chair of the Institute Advisory Board for the CIHR Institute of Neuroscience, Mental Health and Addiction.",

@@ -16,8 +16,23 @@ export const gallery = [
   { src: "/images/gallery/sample-box.jpg", caption: "Samples, labelled and stored", album: "In the lab" },
   { src: "/images/gallery/rats.jpg", caption: "Some of our most important lab members", album: "In the lab" },
   { src: "/images/gallery/lab-space.jpg", caption: "Our lab space at Western", album: "In the lab" },
-  // Lab-outing photos from Slack go here, e.g.
-  // { src: "/images/gallery/sugar-bush-2024.jpg", caption: "Kinsmen Sugar Bush, March 2024", album: "Lab life" },
+  // ── Lab life (from #lab-outings on Slack) ──
+  { src: "/images/gallery/sushi-night-2026.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
+  { src: "/images/gallery/sushi-night-2026-b.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
+  { src: "/images/gallery/night-out-2026.jpg", caption: "A lab night out, June 2026", album: "Lab life" },
+  { src: "/images/gallery/night-out-2026-b.jpg", caption: "A lab night out, June 2026", album: "Lab life" },
+  { src: "/images/gallery/pub-night-2026.jpg", caption: "Pub night, June 2026", album: "Lab life" },
+  { src: "/images/gallery/open-mic.jpg", caption: "Open mic night", album: "Lab life" },
+  { src: "/images/gallery/sugar-bush-group.jpg", caption: "Kinsmen Fanshawe Sugar Bush", album: "Lab life" },
+  { src: "/images/gallery/sugar-bush-wagon.jpg", caption: "Wagon ride at the sugar bush", album: "Lab life" },
+  { src: "/images/gallery/sugar-bush-trail.jpg", caption: "Out on the trails", album: "Lab life" },
+  { src: "/images/gallery/mountain-hike.jpg", caption: "Hiking with a view", album: "Lab life" },
+  { src: "/images/gallery/street-festival.jpg", caption: "Exploring a street festival", album: "Lab life" },
+  { src: "/images/gallery/patio-lunch.jpg", caption: "Lunch on the patio", album: "Lab life" },
+  { src: "/images/gallery/patio-lunch-b.jpg", caption: "Lunch on the patio", album: "Lab life" },
+  { src: "/images/gallery/lab-dinner.jpg", caption: "Lab dinner", album: "Lab life" },
+  { src: "/images/gallery/lab-dinner-2024.jpg", caption: "Lab dinner, April 2024", album: "Lab life" },
+  { src: "/images/gallery/picnic-lunch.jpg", caption: "Lab lunch", album: "Lab life" },
 ];
 
 // ─────────────────────────────────────────────────────────────

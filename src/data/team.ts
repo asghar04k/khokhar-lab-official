@@ -21,6 +21,9 @@ export type Member = {
   linkedin?: string;
   scholar?: string;
   website?: string;
+  orcid?: string;
+  /** a fun fact, shown in the bio pop-up */
+  funFact?: string;
   /** true = bio was drafted from the CV and still needs the person's own words */
   draft?: boolean;
 };
@@ -41,7 +44,7 @@ export const team: Member[] = [
     role: "Postdoctoral Fellow",
     group: "Postdoctoral fellows",
     photo: "/images/team/abdalla-albeely.jpg",
-    bio: "Abdalla joined the lab in 2022 as a MITACS Accelerate Fellow, studying the behavioural and neurobiological effects of cannabis and psychedelic drugs in rats. He won Best Talk at the 2023 University of Guelph Neuroscience Day and a People's Choice award at Western's Postdoctoral Research Forum.",
+    bio: "Abdalla joined the lab in 2022 as a MITACS Accelerate Fellow, studying the behavioural and neurobiological effects of cannabis and psychedelic drugs in rats. Abdalla won Best Talk at the 2023 University of Guelph Neuroscience Day and a People's Choice award at Western's Postdoctoral Research Forum.",
     draft: true,
   },
   {
@@ -50,7 +53,8 @@ export const team: Member[] = [
     group: "Postdoctoral fellows",
     photo: "/images/team/hayley-thorpe.jpg",
     linkedin: "https://www.linkedin.com/in/hayleythorpe",
-    bio: "Hayley is a postdoctoral fellow co-supervised by Dr. Khokhar at Western University and Dr. Sanchez-Roige at the University of California San Diego. She completed her BSc in Neuroscience at Dalhousie University in 2015 and her MSc in Molecular and Cellular Biology at the University of Guelph in 2018. She was a PhD student in the Khokhar lab from 2019 to 2023, using preclinical techniques to investigate the relationship between genetics, cannabis use, and impulsivity. As a postdoctoral fellow, she now uses large-scale biobanks to explore the genetic factors underlying complex personality traits and psychopathologies that can be validated with animal models. She holds a CIHR Post-doctoral Fellowship and a NARSAD Young Investigator Grant.",
+    bio: "Hayley is a postdoctoral fellow co-supervised by Dr. Khokhar at Western University and Dr. Sanchez-Roige at the University of California San Diego. She completed her BSc in Neuroscience at Dalhousie University in 2015 and her MSc in Molecular and Cellular Biology at the University of Guelph in 2018. She was a PhD student in the Khokhar lab from 2019 to 2023, using preclinical techniques to investigate the relationship between genetics, cannabis use, and impulsivity. As a postdoctoral fellow, she now uses large-scale biobanks to explore the genetic factors underlying complex personality traits and psychopathologies that can be validated with animal models. She holds a CIHR Post-doctoral Fellowship and a NARSAD Young Investigator Grant, and is currently a visiting scholar at UC San Diego, bringing population and statistical genetics to the lab.",
+    funFact: "Being part of the Khokhar lab sparked a love of 3D printing and modelling, now a hobby.",
   },
   {
     name: "Dr. Marlaina Stocco",
@@ -65,8 +69,9 @@ export const team: Member[] = [
     role: "Postdoctoral Fellow",
     group: "Postdoctoral fellows",
     photo: "",
-    bio: "Rami joined the lab in February 2026 as a Schulich Post-doctoral Fellow.",
-    draft: true,
+    scholar: "https://scholar.google.com/citations?user=uu8qPQQAAAAJ",
+    bio: "Rami joined the lab in February 2026 as a Schulich Post-doctoral Fellow, with a BSc in Neuroscience and Biology and an MSc and PhD in Neuroscience. Rami's research asks how drugs affect brain activity and psychiatric symptoms; the current project examines how cannabis affects 2-AG-related learning signals.",
+    funFact: "Born on April Fool's Day.",
   },
 
   // ── Graduate students ──────────────────────────────────────
@@ -75,7 +80,7 @@ export const team: Member[] = [
     role: "PhD Candidate",
     group: "Graduate students",
     photo: "",
-    bio: "Mahmoud started his PhD in September 2024. He holds a CHRI Graduate Fellowship and the Jonathan and Joshua Scholarship.",
+    bio: "Mahmoud started a PhD in the lab in September 2024, supported by a CHRI Graduate Fellowship and the Jonathan and Joshua Scholarship.",
     draft: true,
   },
   {
@@ -84,7 +89,7 @@ export const team: Member[] = [
     group: "Graduate students",
     photo: "/images/team/kendra-loedige.jpg",
     linkedin: "https://www.linkedin.com/in/kendra-loedige",
-    bio: "Kendra joined the lab as an MSc student in 2023 and is now a PhD candidate supported by a CIHR CGS-D. Her work has looked at transcriptomic differences in the Cell adhesion molecule 2 (Cadm2) knockout mouse and at how flavours change nicotine vapour self-administration in adolescent mice.",
+    bio: "Kendra joined the lab as an MSc student in 2023 and is now a PhD candidate supported by a CIHR CGS-D. Kendra's work has looked at transcriptomic differences in the Cell adhesion molecule 2 (Cadm2) knockout mouse and at how flavours change nicotine vapour self-administration in adolescent mice.",
     draft: true,
   },
   {
@@ -92,27 +97,73 @@ export const team: Member[] = [
     role: "PhD Candidate",
     group: "Graduate students",
     photo: "",
-    bio: "Colette started her PhD in September 2025, supported by a Graduate Studentship for Research in Schizophrenia and Psychosis.",
-    draft: true,
+    linkedin: "https://www.linkedin.com/in/colette-mahr-64510a218",
+    bio: "Colette started a PhD in September 2025, supported by a Graduate Studentship for Research in Schizophrenia and Psychosis, after a BA in Neuroscience and Psychology at Macalester College in Minnesota. Colette's research looks at how early immune activation and adolescent cannabis exposure affect neuroinflammation and neural development.",
+    funFact: "Has a pet lizard named Pancake.",
+  },
+  {
+    name: "Azar Ayaz",
+    role: "PhD Student",
+    group: "Graduate students",
+    photo: "",
+    bio: "Azar holds an MSc in Neuroscience from Western University and a BSc in Neuroscience and Cell & Molecular Biology from the University of Toronto. Azar studies synaptic plasticity in the endocannabinoid system, testing whether CB1-mediated suppression of synaptic inhibition in the visual cortex (V2L) and medial prefrontal cortex differs by sex after acute and chronic THC exposure.",
+    funFact: "Hiked for five hours on Fairy Meadows, the second most dangerous mountain road in the world.",
   },
   {
     name: "Hannah Nicholson",
-    role: "MSc Candidate",
+    role: "MSc Student",
     group: "Graduate students",
     photo: "",
-    bio: "Hannah started her MSc in September 2025, supported by a CIHR CGS-M.",
-    draft: true,
+    linkedin: "https://www.linkedin.com/in/hannah-nicholson2003/",
+    bio: "Hannah started an MSc in September 2025, supported by a CIHR CGS-M, after a BSc (Hons.) in Life Sciences at Queen's University. Using an operant drug discrimination task, Hannah tests whether different cannabis flowers produce THC-like effects in rats and whether those effects match their labelled THC content.",
+    funFact: "When not in the lab, usually found curled up with a book.",
   },
 
   // ── Undergraduate students ─────────────────────────────────
+  {
+    name: "Bahar Zali",
+    role: "Undergraduate Research Assistant",
+    group: "Undergraduate students",
+    photo: "",
+    linkedin: "https://www.linkedin.com/in/baharzali",
+    orcid: "https://orcid.org/0009-0001-7089-9408",
+    bio: "Bahar is completing a Bachelor of Medical Sciences. Bahar's thesis looks at how blocking the CYP2C enzymes that break down THC changes the behavioural and physiological effects of cannabis in rodents, after both oral and inhaled THC, to help explain why people respond to cannabis so differently.",
+    funFact: "Has broken 6 out of 10 fingers (so far).",
+  },
+  {
+    name: "Sara Zaza",
+    role: "Undergraduate Research Assistant",
+    group: "Undergraduate students",
+    photo: "",
+    linkedin: "https://www.linkedin.com/in/sara-zaza-a73650268",
+    orcid: "https://orcid.org/0009-0001-6736-4672",
+    bio: "Sara is studying Clinical Kinesiology with a minor in Medical Cell Biology. In the lab, Sara supports behavioural neuroscience projects with rodent behaviour scoring, Western blotting, brain sectioning, immunohistochemistry, genotyping and drug-related behavioural experiments, and is especially interested in how exercise affects the nervous system.",
+    funFact: "Can drink five cups of coffee in a day and still sleep like a baby.",
+  },
+  {
+    name: "Isabella Ahmed",
+    role: "Undergraduate Volunteer",
+    group: "Undergraduate students",
+    photo: "",
+    linkedin: "https://www.linkedin.com/in/isabella-ahmed-3a8751286/",
+    bio: "Isabella is a second-year Medical Sciences student at Western who contributes to a nicotine vapour discrimination study and supports projects across the lab, from behavioural tests, injections, surgeries and perfusions to genotyping, brain tissue imaging and data collection.",
+    funFact: "Played competitive soccer growing up and still plays for fun.",
+  },
+  {
+    name: "Rosa Minseon Cha",
+    role: "Independent Study Student",
+    group: "Undergraduate students",
+    photo: "",
+    linkedin: "https://www.linkedin.com/in/rosa-minseon-cha-a29843271",
+    bio: "Rosa is completing a BMSc in Interdisciplinary Medical Science with a minor in Medical Cell Biology. Rosa's independent study looks at how the timing of adolescent cannabis exposure changes behaviour and the brain in rodents, and Rosa helps with experiments, neuroimaging analysis and data interpretation.",
+    funFact: "Runs on caffeine.",
+  },
   ...[
     "Aisha Siddiqui",
     "Lillian Zheng",
     "Zainab Siddiqui",
-    "Bahar Zali Kah Kesh",
     "Siyeon You",
     "Maryam Al-Sabawi",
-    "Sara Zaza",
     "Belle Yuen",
     "Arshan Rajendram",
   ].map((name) => ({

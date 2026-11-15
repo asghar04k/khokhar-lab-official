@@ -73,11 +73,13 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
                           {m.email && <a class="btn btn-sm btn-primary" href={`mailto:${m.email}`}>Email</a>}
                           {m.linkedin && <a class="btn btn-sm btn-ghost" href={m.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>}
                           {m.scholar && <a class="btn btn-sm btn-ghost" href={m.scholar} target="_blank" rel="noopener">Scholar ↗</a>}
+                          {m.orcid && <a class="btn btn-sm btn-ghost" href={m.orcid} target="_blank" rel="noopener">ORCID ↗</a>}
                           {m.website && <a class="btn btn-sm btn-ghost" href={m.website} target="_blank" rel="noopener">Website ↗</a>}
                         </div>
                       </div>
                     </div>
                     <p class="bio-text">{m.bio}</p>
+                    {m.funFact && <p class="fun"><span>Fun fact</span>{m.funFact}</p>}
                   </dialog>
                 )}
               </div>
@@ -156,6 +158,8 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
   .bio-photo { width: 104px; flex: none; border-radius: 18px; overflow: hidden; }
   .bio-head h3 { font-size: 1.35rem; margin-bottom: 2px; }
   .bio-text { color: var(--muted); margin: 0; }
+  .fun { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 0.95rem; }
+  .fun span { display: block; font: 700 0.72rem var(--font-head); text-transform: uppercase; letter-spacing: 0.1em; color: var(--magenta); margin-bottom: 2px; }
   @media (max-width: 480px) { .bio-head { flex-direction: column; align-items: flex-start; } }
 
   .band { background: var(--surface-2); margin-top: 40px; }
