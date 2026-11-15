@@ -1,0 +1,180 @@
+---
+import Base from "../layouts/Base.astro";
+import NewsCard from "../components/NewsCard.astro";
+import Posts from "../components/Posts.astro";
+import { site } from "../data/site";
+import { themes } from "../data/research";
+import { news } from "../data/news";
+import { team } from "../data/team";
+import { pubs, published, onlineUrl, journalOf } from "../lib/pubs";
+import { gallery } from "../data/gallery";
+
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const featured = pubs.filter((p) => p.featured).slice(0, 3);
+const strip = gallery.slice(0, 6);
+const stats = [
+  { n: `${published.length}+`, l: "publications" },
+  { n: `${team.length + 1}`, l: "current lab members" },
+  { n: "6", l: "open-source tools" },
+  { n: "2018", l: "lab founded" },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{site.shortName} · {site.university}</span>
+        <h1>{site.name.replace("NODD", "")}<span class="grad-text">NODD</span></h1>
+        <p class="long">{site.longName}</p>
+        <p class="lede">{site.tagline}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/research">Explore our research</a>
+          <a class="btn btn-ghost" href="/team">Meet the team</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img class="h1" src="/images/gallery/fluorescence-section.jpg" alt="" />
+        <img class="h2" src="/images/gallery/coronal-section.jpg" alt="" />
+        <img class="h3" src="/images/gallery/rats.jpg" alt="" />
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="stats">
+        {stats.map((s) => <div><dt>{s.l}</dt><dd>{s.n}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="grid grid-3 pillars">
+        <div class="pillar card"><span class="num">01</span><h3>What we do</h3><p>We take findings from patients back into rodent models to uncover the causes of co-occurring substance use and serious mental illness, using pre-clinical neuroimaging and modern neuroscience tools.</p></div>
+        <div class="pillar card"><span class="num">02</span><h3>Who we are</h3><p>A translational neuropharmacology lab at the intersection of addiction and serious mental illness. Fundamental science excites us and drives us forward.</p></div>
+        <div class="pillar card"><span class="num">03</span><h3>Where we're going</h3><p>Safer and more effective treatments for people living with both a substance use disorder and a serious mental illness.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Research</span><h2>The questions we're asking</h2></div>
+        <a class="btn btn-ghost" href="/research">All research →</a>
+      </div>
+      <div class="grid grid-4">
+        {themes.map((t, i) => (
+          <a class="theme card" href={`/research#theme-${i + 1}`}>
+            <img src={t.image} alt="" loading="lazy" />
+            <div><span class="kicker">{t.kicker}</span><h3>{t.title}</h3></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block band">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Featured papers</span><h2>Recent highlights</h2></div>
+        <a class="btn btn-ghost" href="/publications">All {published.length} publications →</a>
+      </div>
+      <div class="grid grid-3">
+        {featured.map((p, i) => (
+          <a class="feat card" href={onlineUrl(p)} target="_blank" rel="noopener">
+            <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>
+            <div class="feat-body"><h3>{p.title}</h3><p>{p.blurb}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">News</span><h2>What's new in the lab</h2></div>
+        <a class="btn btn-ghost" href="/news">All news →</a>
+      </div>
+      <div class="grid grid-3">{latest.map((n) => <NewsCard item={n} />)}</div>
+      <div style="margin-top:24px"><Posts /></div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <div class="strip">
+        {strip.map((g) => <a href="/gallery"><img src={g.src} alt={g.caption} loading="lazy" /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <h2>Come join us</h2>
+          <p>We're always looking for people excited about this research, from undergraduate volunteers to postdoctoral fellows.</p>
+        </div>
+        <a class="btn join-btn" href="/contact">How to get involved →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 90px) 0 40px; }
+  .glow { position: absolute; inset: -30% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; background: radial-gradient(closest-side, color-mix(in srgb, var(--magenta) 30%, transparent), transparent 70%), radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--sea) 25%, transparent), transparent 70%); filter: blur(30px); pointer-events: none; }
+  .hero-grid { position: relative; display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 920px) { .hero-grid { grid-template-columns: 1.15fr 1fr; } }
+  .hero h1 { margin-bottom: 6px; }
+  .long { font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.3 var(--font-head); color: var(--purple); margin-bottom: 18px; }
+  :global(:root[data-theme="dark"]) .long { color: var(--accent); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .long { color: var(--accent); } }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .hero-art { position: relative; aspect-ratio: 1.05; max-width: 520px; width: 100%; justify-self: center; }
+  .hero-art img { position: absolute; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); border: 4px solid var(--surface); }
+  .hero-art .h1 { width: 62%; aspect-ratio: 1; top: 0; left: 0; }
+  .hero-art .h2 { width: 52%; aspect-ratio: 1; top: 18%; right: 0; transform: rotate(3deg); }
+  .hero-art .h3 { width: 46%; aspect-ratio: 4/3; bottom: 0; left: 18%; transform: rotate(-3deg); }
+  .stats { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 48px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stats div { padding: 18px 22px; display: flex; flex-direction: column-reverse; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats dd { margin: 0; font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-head); }
+  .stats div:nth-child(1) dd { color: var(--purple); } .stats div:nth-child(2) dd { color: var(--magenta); } .stats div:nth-child(3) dd { color: #0e9f86; } .stats div:nth-child(4) dd { color: #e0703a; }
+  :global(:root[data-theme="dark"]) .stats div:nth-child(1) dd { color: var(--accent); }
+  .stats dt { color: var(--muted); font-size: 0.9rem; }
+
+  .pillar { padding: 26px; }
+  .pillar .num { font: 700 0.85rem var(--font-head); color: var(--magenta); }
+  .pillar h3 { margin-top: 8px; }
+  .pillar p { color: var(--muted); margin: 0; }
+
+  .theme { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform .2s; }
+  .theme:hover { transform: translateY(-3px); }
+  .theme img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .theme div { padding: 16px 18px 20px; }
+  .kicker { font-size: 0.8rem; color: var(--magenta); font-weight: 600; }
+  .theme h3 { margin: 4px 0 0; font-size: 1.1rem; }
+
+  .band { background: var(--surface-2); }
+  .feat { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform .2s; }
+  .feat:hover { transform: translateY(-3px); }
+  .feat-art { aspect-ratio: 16/8; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+  .feat-art span { font: 600 0.95rem/1.2 var(--font-head); max-width: 80%; }
+  .feat-art b { font: 700 2.4rem/1 var(--font-head); align-self: flex-end; opacity: .9; }
+  .a0 { background: var(--grad); } .a1 { background: var(--grad-cool); } .a2 { background: linear-gradient(135deg, var(--magenta), var(--purple)); }
+  .feat-body { padding: 18px 20px 22px; }
+  .feat-body h3 { font-size: 1.02rem; line-height: 1.35; }
+  .feat-body p { color: var(--muted); font-size: 0.93rem; margin: 0; }
+
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .strip { grid-template-columns: repeat(6, 1fr); } }
+  .strip img { aspect-ratio: 1; object-fit: cover; border-radius: 14px; width: 100%; transition: transform .2s; }
+  .strip a:hover img { transform: scale(1.03); }
+
+  .join { border-radius: 26px; padding: clamp(28px, 5vw, 52px); background: var(--grad); color: #fff; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .join h2 { color: #fff; }
+  .join p { margin: 0; max-width: 40em; opacity: .95; }
+  .join-btn { background: #fff; color: var(--purple-deep); }
+</style>

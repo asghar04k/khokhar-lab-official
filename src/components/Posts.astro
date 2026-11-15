@@ -1,0 +1,36 @@
+---
+import { featuredPosts } from "../data/gallery";
+import { site } from "../data/site";
+---
+<div class="posts">
+  {featuredPosts.length > 0 ? (
+    <>
+      <div class="post-grid">
+        {featuredPosts.map((url) => (
+          <blockquote class="twitter-tweet" data-dnt="true"><a href={url.replace("x.com", "twitter.com")}>View post on X</a></blockquote>
+        ))}
+      </div>
+      <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    </>
+  ) : (
+    <a class="follow card" href={site.socials.x} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.8 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20z"/></svg>
+      <div>
+        <strong>Follow {site.socials.xHandle}</strong>
+        <span class="muted">Conference updates, new papers and lab life.</span>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  )}
+</div>
+
+<style>
+  .post-grid { display: grid; gap: 16px; }
+  @media (min-width: 860px) { .post-grid { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+  .post-grid :global(.twitter-tweet) { margin: 0 !important; }
+  .follow { display: flex; align-items: center; gap: 18px; padding: 22px 24px; text-decoration: none; color: var(--text); transition: transform .15s; }
+  .follow:hover { transform: translateY(-2px); }
+  .follow div { display: flex; flex-direction: column; flex: 1; }
+  .follow strong { font-family: var(--font-head); font-size: 1.15rem; }
+  .arrow { font-size: 1.4rem; color: var(--magenta); }
+</style>

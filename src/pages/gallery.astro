@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { gallery } from "../data/gallery";
+const albums = [...new Set(gallery.map((g) => g.album))];
+---
+<Base title="Gallery" description="Photos from the Lab of NODD.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Gallery</span>
+      <h1>Inside <span class="grad-text">the lab</span></h1>
+      <p class="lede">Benches, brains and the people who study them. Click any photo to enlarge it.</p>
+    </div>
+  </section>
+  {albums.map((a) => (
+    <section class="block tight">
+      <div class="wrap">
+        <h2 class="album">{a}</h2>
+        <div class="masonry">
+          {gallery.filter((g) => g.album === a).map((g, i) => (
+            <button class="ph" data-src={g.src} data-cap={g.caption}>
+              <img src={g.src} alt={g.caption} loading="lazy" />
+              <span class="cap">{g.caption}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <dialog id="lb" class="lb">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <img id="lb-img" alt="" />
+    <p id="lb-cap"></p>
+  </dialog>
+</Base>
+
+<script>
+  const lb = document.getElementById("lb") as HTMLDialogElement;
+  const img = document.getElementById("lb-img") as HTMLImageElement;
+  const cap = document.getElementById("lb-cap")!;
+  document.querySelectorAll<HTMLButtonElement>(".ph").forEach((b) => b.addEventListener("click", () => {
+    img.src = b.dataset.src!; img.alt = b.dataset.cap!; cap.textContent = b.dataset.cap!; lb.showModal();
+  }));
+  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+</script>
+
+<style>
+  .album { font-size: 1.5rem; }
+  .masonry { columns: 2 160px; column-gap: 14px; }
+  @media (min-width: 900px) { .masonry { columns: 4 200px; } }
+  .ph { break-inside: avoid; display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; position: relative; cursor: zoom-in; background: var(--surface-2); }
+  .ph img { width: 100%; transition: transform .35s; }
+  .ph:hover img { transform: scale(1.04); }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 10px; font-size: 0.85rem; color: #fff; text-align: left; background: linear-gradient(transparent, rgb(18 10 32 / .8)); opacity: 0; transition: opacity .2s; }
+  .ph:hover .cap, .ph:focus-visible .cap { opacity: 1; }
+  @media (hover: none) { .cap { opacity: 1; } }
+  .lb { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; }
+  .lb::backdrop { background: rgb(10 5 20 / .88); }
+  .lb img { max-height: 82vh; width: auto; margin: 0 auto; border-radius: 12px; }
+  .lb p { color: #fff; text-align: center; margin: 12px 0 0; }
+  .close { position: fixed; top: 16px; right: 18px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #fff; color: #120a20; font-size: 1.6rem; cursor: pointer; }
+</style>

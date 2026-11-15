@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import NewsCard from "../components/NewsCard.astro";
+import Posts from "../components/Posts.astro";
+import { news } from "../data/news";
+const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const years = [...new Set(items.map((n) => n.date.slice(0, 4)))];
+---
+<Base title="News" description="Awards, papers, defences and lab life from the Lab of NODD.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">News</span>
+      <h1>Lab <span class="grad-text">news</span></h1>
+      <p class="lede">Awards, new papers, thesis defences, new faces and the occasional outing.</p>
+      <div class="years" role="group" aria-label="Filter by year">
+        <button class="yr on" data-year="all">All</button>
+        {years.map((y) => <button class="yr" data-year={y}>{y}</button>)}
+      </div>
+    </div>
+  </section>
+  <section class="block tight">
+    <div class="wrap">
+      <div class="grid grid-3" id="news">{items.map((n) => <NewsCard item={n} />)}</div>
+      <h2 style="margin-top:56px">From X</h2>
+      <Posts />
+    </div>
+  </section>
+</Base>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>(".yr")];
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll<HTMLElement>("#news .news").forEach((c) => {
+      c.hidden = b.dataset.year !== "all" && c.dataset.year !== b.dataset.year;
+    });
+  }));
+</script>
+
+<style>
+  .years { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+  .yr { padding: 9px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font: 700 1rem/1 var(--font-head); cursor: pointer; }
+  .yr.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  #news :global(.news[hidden]) { display: none; }
+</style>

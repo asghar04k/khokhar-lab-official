@@ -1,0 +1,37 @@
+---
+import { type Pub, onlineUrl, authorsHtml } from "../lib/pubs";
+interface Props { pub: Pub; compact?: boolean }
+const { pub, compact = false } = Astro.props;
+const statusLabel = pub.status === "accepted" ? "In press" : pub.status === "submitted" ? "Under review" : null;
+---
+<article class:list={["pub", { compact }]} data-year={pub.year ?? ""} data-text={`${pub.title} ${pub.authors} ${pub.venue}`.toLowerCase()}>
+  <div class="pub-main">
+    <h3 class="pub-title">{pub.title}</h3>
+    {!compact && <p class="pub-authors" set:html={authorsHtml(pub.authors)} />}
+    <p class="pub-venue">
+      {pub.year && <span class="yr">{pub.year}</span>}
+      <span>{pub.venue}</span>
+      {statusLabel && <span class="chip">{statusLabel}</span>}
+      {pub.type === "chapter" && <span class="chip">Book chapter</span>}
+    </p>
+  </div>
+  <div class="pub-actions">
+    {pub.pdf && <a class="btn btn-sm btn-primary" href={pub.pdf} target="_blank" rel="noopener">PDF</a>}
+    {pub.status !== "submitted" && <a class="btn btn-sm btn-ghost" href={onlineUrl(pub)} target="_blank" rel="noopener">View online ↗</a>}
+  </div>
+</article>
+
+<style>
+  .pub { display: grid; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .pub { grid-template-columns: 1fr auto; align-items: start; gap: 24px; } }
+  .pub-title { font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; line-height: 1.4; margin: 0 0 6px; letter-spacing: 0; }
+  .pub-authors { font-size: 0.9rem; color: var(--muted); margin: 0 0 6px; }
+  .pub-authors :global(strong) { color: var(--text); }
+  .pub-authors :global(.trainee) { color: var(--magenta); font-weight: 700; }
+  .pub-venue { font-size: 0.9rem; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-style: italic; color: var(--muted); }
+  .pub-venue .yr { font-style: normal; font-weight: 700; color: var(--accent); }
+  .pub-venue .chip { font-style: normal; }
+  .pub-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .compact { padding: 12px 0; }
+  .compact .pub-title { font-size: 0.98rem; }
+</style>

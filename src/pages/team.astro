@@ -1,0 +1,173 @@
+---
+import Base from "../layouts/Base.astro";
+import Avatar from "../components/Avatar.astro";
+import { team, alumni } from "../data/team";
+import { pi } from "../data/pi";
+
+const groups = ["Research staff", "Postdoctoral fellows", "Graduate students", "Undergraduate students"] as const;
+const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a-z0-9]+/g, "-");
+---
+<Base title="Team" description="Meet the people of the Lab of NODD at Western University.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Team</span>
+      <h1>The people behind <span class="grad-text">the science</span></h1>
+      <p class="lede">Trainees and staff from neuroscience, pharmacology, engineering, genetics and computer science, working together at Western University.</p>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <div class="pi card">
+        <div class="pi-photo"><img src={pi.photo} alt={`Photo of ${pi.name}`} /></div>
+        <div class="pi-body">
+          <span class="eyebrow">Principal Investigator</span>
+          <h2>{pi.name}</h2>
+          <p class="pi-title">{pi.title}</p>
+          {pi.bio.map((b) => <p>{b}</p>)}
+          <div class="links">
+            <a class="btn btn-sm btn-primary" href={`mailto:${pi.email}`}>Email</a>
+            <a class="btn btn-sm btn-ghost" href={pi.x} target="_blank" rel="noopener">X ↗</a>
+          </div>
+          <div class="pi-acc">
+            {pi.sections.map((s) => (
+              <details class="acc">
+                <summary>{s.title}</summary>
+                <div class="acc-body"><ul>{s.items.map((i) => <li>{i}</li>)}</ul></div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g) => {
+    const people = team.filter((m) => m.group === g);
+    if (!people.length) return null;
+    return (
+      <section class="block group">
+        <div class="wrap">
+          <h2 class="group-title">{g}</h2>
+          <div class:list={["people", { small: g === "Undergraduate students" }]}>
+            {people.map((m) => (
+              <div class="person">
+                {m.bio ? (
+                  <button class="face" data-open={slug(m.name)} aria-label={`Open bio for ${m.name}`}><Avatar name={m.name} photo={m.photo} /></button>
+                ) : (
+                  <div class="face"><Avatar name={m.name} photo={m.photo} /></div>
+                )}
+                <h3>{m.name}</h3>
+                <p class="role">{m.role}</p>
+                {m.bio && <button class="btn btn-sm btn-ghost bio-btn" data-open={slug(m.name)}>Open bio</button>}
+
+                {m.bio && (
+                  <dialog id={`bio-${slug(m.name)}`} class="bio" aria-labelledby={`h-${slug(m.name)}`}>
+                    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+                    <div class="bio-head">
+                      <div class="bio-photo"><Avatar name={m.name} photo={m.photo} /></div>
+                      <div>
+                        <h3 id={`h-${slug(m.name)}`}>{m.name}</h3>
+                        <p class="role">{m.role}</p>
+                        <div class="links">
+                          {m.email && <a class="btn btn-sm btn-primary" href={`mailto:${m.email}`}>Email</a>}
+                          {m.linkedin && <a class="btn btn-sm btn-ghost" href={m.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>}
+                          {m.scholar && <a class="btn btn-sm btn-ghost" href={m.scholar} target="_blank" rel="noopener">Scholar ↗</a>}
+                          {m.website && <a class="btn btn-sm btn-ghost" href={m.website} target="_blank" rel="noopener">Website ↗</a>}
+                        </div>
+                      </div>
+                    </div>
+                    <p class="bio-text">{m.bio}</p>
+                  </dialog>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="block band">
+    <div class="wrap">
+      <span class="eyebrow">Wall of fame</span>
+      <h2>Where our alumni are now</h2>
+      <div class="alumni">
+        {alumni.map((a) => (
+          <div class="alum">
+            <div class="alum-photo"><Avatar name={a.name} photo={a.photo} size={56} /></div>
+            <div>
+              <strong>{a.name}</strong>
+              <span class="muted">{a.was}</span>
+              {a.now && <span class="now">→ {a.now}</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-open]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const d = document.getElementById(`bio-${b.dataset.open}`) as HTMLDialogElement | null;
+      d?.showModal();
+    }),
+  );
+  document.querySelectorAll<HTMLDialogElement>("dialog.bio").forEach((d) =>
+    d.addEventListener("click", (e) => { if (e.target === d) d.close(); }),
+  );
+</script>
+
+<style>
+  .pi { display: grid; overflow: hidden; }
+  @media (min-width: 900px) { .pi { grid-template-columns: 340px 1fr; } }
+  .pi-photo { background: var(--grad); padding: 18px; }
+  .pi-photo img { width: 100%; aspect-ratio: 314/400; object-fit: cover; border-radius: 14px; }
+  @media (max-width: 899px) { .pi-photo img { max-width: 280px; margin: 0 auto; } }
+  .pi-body { padding: clamp(22px, 4vw, 40px); }
+  .pi-body h2 { margin-bottom: 4px; }
+  .pi-title { font-weight: 600; color: var(--purple); margin-bottom: 16px; }
+  :global(:root[data-theme="dark"]) .pi-title { color: var(--accent); }
+  .pi-body > p { color: var(--muted); }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .pi-acc { margin-top: 24px; }
+
+  .group { padding-top: 24px; padding-bottom: 24px; }
+  .group-title { font-size: 1.5rem; display: flex; align-items: center; gap: 14px; }
+  .group-title::after { content: ""; flex: 1; height: 2px; background: var(--grad); opacity: .35; border-radius: 2px; }
+  .people { display: grid; gap: 28px 20px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 680px) { .people { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 980px) { .people { grid-template-columns: repeat(4, 1fr); } .people.small { grid-template-columns: repeat(5, 1fr); } }
+  .person { display: flex; flex-direction: column; align-items: flex-start; }
+  .face { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 20px; overflow: hidden; cursor: pointer; margin-bottom: 12px; box-shadow: var(--shadow); }
+  div.face { cursor: default; }
+  .face :global(.avatar) { transition: transform .3s; }
+  button.face:hover :global(.avatar) { transform: scale(1.04); }
+  .person h3 { font-size: 1.05rem; margin: 0 0 2px; }
+  .role { color: var(--muted); font-size: 0.9rem; margin: 0 0 10px; }
+  .small .person h3 { font-size: 0.95rem; }
+
+  dialog.bio { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); border: 1px solid var(--line); border-radius: 22px; padding: 28px; background: var(--surface); color: var(--text); box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
+  dialog.bio::backdrop { background: rgb(18 10 32 / .55); backdrop-filter: blur(4px); }
+  .close { position: absolute; top: 12px; right: 14px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+  .bio-head { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; padding-right: 30px; }
+  .bio-photo { width: 104px; flex: none; border-radius: 18px; overflow: hidden; }
+  .bio-head h3 { font-size: 1.35rem; margin-bottom: 2px; }
+  .bio-text { color: var(--muted); margin: 0; }
+  @media (max-width: 480px) { .bio-head { flex-direction: column; align-items: flex-start; } }
+
+  .band { background: var(--surface-2); margin-top: 40px; }
+  .alumni { display: grid; gap: 14px; margin-top: 26px; }
+  @media (min-width: 680px) { .alumni { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .alumni { grid-template-columns: repeat(3, 1fr); } }
+  .alum { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .alum-photo { width: 52px; height: 52px; border-radius: 999px; overflow: hidden; flex: none; }
+  .alum-photo :global(.initials span) { font-size: 1rem; }
+  .alum div:last-child { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+  .alum strong { font-size: 0.97rem; }
+  .alum .muted { font-size: 0.85rem; }
+  .now { font-size: 0.85rem; color: #0e9f86; font-weight: 600; }
+  :global(:root[data-theme="dark"]) .now { color: var(--sea); }
+</style>

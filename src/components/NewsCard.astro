@@ -1,0 +1,33 @@
+---
+import type { NewsItem } from "../data/news";
+interface Props { item: NewsItem }
+const { item } = Astro.props;
+const [y, m] = item.date.split("-").map(Number);
+const label = new Date(y, (m || 1) - 1, 1).toLocaleString("en-CA", { month: "long", year: "numeric" });
+---
+<article class="news card" data-year={y}>
+  {item.image && <img src={item.image} alt="" loading="lazy" />}
+  <div class="body">
+    <div class="meta"><span class={`tag t-${item.tag.toLowerCase()}`}>{item.tag}</span><time datetime={item.date}>{label}</time></div>
+    <h3>{item.title}</h3>
+    <p>{item.body}</p>
+    {item.link && <a href={item.link.href} target="_blank" rel="noopener" class="more">{item.link.label} ↗</a>}
+  </div>
+</article>
+
+<style>
+  .news { overflow: hidden; display: flex; flex-direction: column; }
+  .news img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+  .meta { display: flex; gap: 10px; align-items: center; font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+  .tag { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #fff; background: var(--purple); }
+  .t-award { background: var(--magenta); }
+  .t-publication { background: #0e9f86; }
+  .t-people { background: var(--purple); }
+  .t-event { background: #d9663f; }
+  .t-funding { background: #3b3fa8; }
+  .t-media { background: #8a5a00; }
+  h3 { font-size: 1.12rem; margin-bottom: 8px; }
+  p { color: var(--muted); font-size: 0.97rem; margin-bottom: 12px; }
+  .more { margin-top: auto; font-weight: 600; font-size: 0.92rem; }
+</style>

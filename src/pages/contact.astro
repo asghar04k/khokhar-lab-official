@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+const roles = [
+  { t: "Undergraduate students", d: "Volunteer, work-study, summer studentships and thesis projects. Many of our undergrads have gone on to medical and graduate school." },
+  { t: "Graduate students", d: "MSc and PhD positions through the Department of Anatomy and Cell Biology at Western. Strong applicants are encouraged to apply for external scholarships with us." },
+  { t: "Postdoctoral fellows", d: "We welcome postdocs with backgrounds in neuroscience, pharmacology, neuroimaging, genetics or engineering." },
+];
+---
+<Base title="Join us" description="Opportunities and contact information for the Lab of NODD.">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Join us</span>
+      <h1>Come do science <span class="grad-text">with us</span></h1>
+      <p class="lede">We're always looking for motivated people who are excited about addiction and mental health research.</p>
+    </div>
+  </section>
+  <section class="block tight">
+    <div class="wrap grid grid-3">
+      {roles.map((r) => <div class="card role"><h3>{r.t}</h3><p>{r.d}</p></div>)}
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap contact card">
+      <div>
+        <h2>Get in touch</h2>
+        <p class="muted">Email Dr. Khokhar with a short note about your interests and your CV.</p>
+        <a class="btn btn-primary" href={`mailto:${site.email}?subject=Joining%20the%20Lab%20of%20NODD`}>{site.email}</a>
+      </div>
+      <dl>
+        <dt>Office</dt><dd>{site.office}, Medical Sciences Building</dd>
+        <dt>Address</dt><dd>{site.address}</dd>
+        <dt>Department</dt><dd>{site.department}, {site.school}, {site.university}</dd>
+        <dt>Social</dt><dd><a href={site.socials.x} target="_blank" rel="noopener">{site.socials.xHandle} on X</a></dd>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .role { padding: 24px; border-top: 4px solid var(--magenta); }
+  .role:nth-child(2) { border-top-color: var(--sea); }
+  .role:nth-child(3) { border-top-color: var(--mango); }
+  .role p { color: var(--muted); margin: 0; }
+  .contact { display: grid; gap: 28px; padding: clamp(24px, 4vw, 44px); }
+  @media (min-width: 860px) { .contact { grid-template-columns: 1fr 1fr; } }
+  dl { margin: 0; display: grid; gap: 4px 18px; grid-template-columns: auto 1fr; }
+  dt { font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 3px; }
+  dd { margin: 0 0 10px; }
+</style>

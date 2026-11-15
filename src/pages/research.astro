@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import PubItem from "../components/PubItem.astro";
+import { researchIntro, themes, approaches, tools } from "../data/research";
+import { findPub } from "../lib/pubs";
+---
+<Base title="Research" description={researchIntro}>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Research</span>
+      <h1>Why do addiction and mental illness go <span class="grad-text">hand in hand?</span></h1>
+      <p class="lede">{researchIntro}</p>
+      <nav class="jump" aria-label="Research themes">
+        {themes.map((t, i) => <a href={`#theme-${i + 1}`}>{t.title}</a>)}
+        <a href="#approaches">Our methods</a>
+        <a href="#tools">Open-source tools</a>
+      </nav>
+    </div>
+  </section>
+
+  {themes.map((t, i) => (
+    <section class:list={["block theme", { alt: i % 2 === 1 }]} id={`theme-${i + 1}`}>
+      <div class="wrap theme-grid">
+        <div class="theme-img"><img src={t.image} alt="" loading="lazy" /></div>
+        <div>
+          <span class="eyebrow">{t.kicker}</span>
+          <h2>{t.title}</h2>
+          <p class="summary">{t.summary}</p>
+          <details class="acc">
+            <summary>How we study it</summary>
+            <div class="acc-body"><p>{t.how}</p></div>
+          </details>
+          <details class="acc">
+            <summary>Key papers</summary>
+            <div class="acc-body">
+              {t.keyPapers.map((k) => { const p = findPub(k); return p ? <PubItem pub={p} compact /> : null; })}
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="block band" id="approaches">
+    <div class="wrap">
+      <span class="eyebrow">Methods</span>
+      <h2>Our toolkit</h2>
+      <div class="grid grid-4" style="margin-top:28px">
+        {approaches.map((a) => (
+          <div class="appr card">
+            <div class="appr-img"><img src={a.image} alt="" loading="lazy" /></div>
+            <div class="appr-body"><h3>{a.title}</h3><p>{a.text}</p></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="wrap">
+      <span class="eyebrow">Open science</span>
+      <h2>Open-source tools</h2>
+      <p class="lede">Hardware we've designed, tested and given away so other labs can build it.</p>
+      <div class="grid grid-3" style="margin-top:28px">
+        {tools.map((t) => (
+          <div class="tool card">
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <div class="tool-links">{t.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .jump a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; }
+  .jump a:hover { border-color: var(--accent); }
+  .theme { scroll-margin-top: 70px; }
+  .theme.alt { background: var(--surface-2); }
+  .theme-grid { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) {
+    .theme-grid { grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+    .alt .theme-img { order: 2; }
+  }
+  .theme-img { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+  .theme-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 55%, color-mix(in srgb, var(--magenta) 35%, transparent)); }
+  .theme-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-2%, -1%); } }
+  .summary { font-size: 1.1rem; }
+  .band { background: var(--surface-2); scroll-margin-top: 70px; }
+  .appr { overflow: hidden; display: flex; flex-direction: column; }
+  .appr-img { background: #fff; aspect-ratio: 4/3; display: grid; place-items: center; padding: 12px; }
+  .appr-img img { max-height: 100%; object-fit: contain; }
+  .appr-body { padding: 18px 20px 22px; }
+  .appr-body p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+  #tools { scroll-margin-top: 70px; }
+  .tool { padding: 22px; border-top: 4px solid var(--sea); }
+  .tool:nth-child(3n+2) { border-top-color: var(--magenta); }
+  .tool:nth-child(3n) { border-top-color: var(--mango); }
+  .tool p { color: var(--muted); font-size: 0.97rem; }
+  .tool-links a { font-weight: 600; font-size: 0.92rem; }
+</style>
