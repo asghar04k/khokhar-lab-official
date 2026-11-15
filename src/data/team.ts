@@ -186,7 +186,7 @@ export const team: Member[] = [
   // ── Website team (Western MMS students who built this site, 2026) ──
   ...[
     { name: "Asghar Khan", photo: "/images/team/asghar-khan.jpg", linkedin: "https://www.linkedin.com/in/asghark/" },
-    { name: "Epue Iluebbey", photo: "" },
+    { name: "Epue Iluebbey", photo: "/images/team/epue-iluebbey.jpg", linkedin: "https://www.linkedin.com/in/epue-iluebbey-809098236/" },
     { name: "Jeyany Jeyakumar", photo: "" },
     { name: "Simran Kaur", photo: "/images/team/simran-kaur.jpg", linkedin: "https://www.linkedin.com/in/simran-kaur-837596333/" },
   ].map((m) => ({
