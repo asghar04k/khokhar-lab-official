@@ -9,7 +9,8 @@
 //         e.g. "/images/team/jane-doe.jpg". Leave "" to show initials.
 //         Photo priority: a headshot the person uploaded through the
 //         lab Google Form ALWAYS replaces anything else. Colette,
-//         Hannah, Bahar, Isabella and Rosa currently use photos taken
+//         Hannah, Bahar, Isabella, Rosa, Rami, Aisha, Zainab, Belle and
+//         Maryam currently use photos taken
 //         from their LinkedIn profiles (Nov 2026); swap them out as soon
 //         as their form uploads are available.
 // bio:    a few sentences. Any length works; it opens in a pop-up.
@@ -73,7 +74,7 @@ export const team: Member[] = [
     name: "Dr. Rami Hamati",
     role: "Postdoctoral Fellow",
     group: "Postdoctoral fellows",
-    photo: "",
+    photo: "/images/team/rami-hamati.jpg",
     scholar: "https://scholar.google.com/citations?user=uu8qPQQAAAAJ",
     bio: "Rami joined the lab in February 2026 as a Schulich Post-doctoral Fellow, with a BSc in Neuroscience and Biology and an MSc and PhD in Neuroscience. Rami's research asks how drugs affect brain activity and psychiatric symptoms; the current project examines how cannabis affects 2-AG-related learning signals.",
     funFact: "Born on April Fool's Day.",
@@ -175,7 +176,11 @@ export const team: Member[] = [
     name,
     role: "Undergraduate Researcher",
     group: "Undergraduate students" as const,
-    photo: "",
+    // Photos from LinkedIn (Nov 2026) for those confirmed in the lab;
+    // replace with form uploads when available.
+    photo: ["Aisha Siddiqui", "Zainab Siddiqui", "Belle Yuen", "Maryam Al-Sabawi"].includes(name)
+      ? `/images/team/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`
+      : "",
     bio: "",
   })),
 ];
