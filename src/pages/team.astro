@@ -4,7 +4,7 @@ import Avatar from "../components/Avatar.astro";
 import { team, alumni } from "../data/team";
 import { pi } from "../data/pi";
 
-const groups = ["Research staff", "Postdoctoral fellows", "Graduate students", "Undergraduate students"] as const;
+const groups = ["Research staff", "Postdoctoral fellows", "Graduate students", "Undergraduate students", "Website team"] as const;
 const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a-z0-9]+/g, "-");
 ---
 <Base title="Team" description="Meet the people of the Lab of NODD at Western University.">
@@ -49,7 +49,7 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
       <section class="block group">
         <div class="wrap">
           <h2 class="group-title">{g}</h2>
-          <div class:list={["people", { small: g === "Undergraduate students" }]}>
+          <div class:list={["people", { small: g === "Undergraduate students" || g === "Website team" }]}>
             {people.map((m) => (
               <div class="person">
                 {m.bio ? (

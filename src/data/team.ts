@@ -20,7 +20,7 @@
 export type Member = {
   name: string;
   role: string;
-  group: "Research staff" | "Postdoctoral fellows" | "Graduate students" | "Undergraduate students";
+  group: "Research staff" | "Postdoctoral fellows" | "Graduate students" | "Undergraduate students" | "Website team";
   photo: string;
   bio: string;
   email?: string;
@@ -181,6 +181,18 @@ export const team: Member[] = [
     photo: ["Aisha Siddiqui", "Zainab Siddiqui", "Belle Yuen", "Maryam Al-Sabawi"].includes(name)
       ? `/images/team/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`
       : "",
+    bio: "",
+  })),
+  // ── Website team (Western MMS students who built this site, 2026) ──
+  ...[
+    { name: "Asghar Khan", photo: "/images/team/asghar-khan.jpg", linkedin: "https://www.linkedin.com/in/asghark/" },
+    { name: "Epue Iluebbey", photo: "" },
+    { name: "Jeyany Jeyakumar", photo: "" },
+    { name: "Simran Kaur", photo: "/images/team/simran-kaur.jpg", linkedin: "https://www.linkedin.com/in/simran-kaur-837596333/" },
+  ].map((m) => ({
+    ...m,
+    role: "Website Developer, Western MMS",
+    group: "Website team" as const,
     bio: "",
   })),
 ];
