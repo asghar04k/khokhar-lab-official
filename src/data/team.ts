@@ -7,6 +7,11 @@
 //
 // photo:  put the image in public/images/team/ and write its name,
 //         e.g. "/images/team/jane-doe.jpg". Leave "" to show initials.
+//         Photo priority: a headshot the person uploaded through the
+//         lab Google Form ALWAYS replaces anything else. Colette,
+//         Hannah, Bahar, Isabella and Rosa currently use photos taken
+//         from their LinkedIn profiles (Nov 2026); swap them out as soon
+//         as their form uploads are available.
 // bio:    a few sentences. Any length works; it opens in a pop-up.
 // email / linkedin / scholar / website: optional, leave "" if none.
 // ─────────────────────────────────────────────────────────────
