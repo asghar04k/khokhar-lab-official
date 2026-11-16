@@ -6,7 +6,7 @@ import { news } from "../data/news";
 const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
 const years = [...new Set(items.map((n) => n.date.slice(0, 4)))];
 ---
-<Base title="News" description="Awards, papers, defences and lab life from the Lab of NODD.">
+<Base title="News" description="Awards, papers, defences and lab life from the Khokhar Lab.">
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">News</span>
@@ -21,7 +21,7 @@ const years = [...new Set(items.map((n) => n.date.slice(0, 4)))];
   <section class="block tight">
     <div class="wrap">
       <div class="grid grid-3" id="news">{items.map((n) => <NewsCard item={n} />)}</div>
-      <h2 style="margin-top:56px">From X</h2>
+      <h2 style="margin-top:56px">Follow along</h2>
       <Posts />
     </div>
   </section>

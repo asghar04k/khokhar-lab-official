@@ -48,7 +48,7 @@ import { findPub } from "../lib/pubs";
       <div class="grid grid-4" style="margin-top:28px">
         {approaches.map((a) => (
           <div class="appr card">
-            <div class="appr-img"><img src={a.image} alt="" loading="lazy" /></div>
+            <div class="appr-img">{a.image ? <img src={a.image} alt="" loading="lazy" /> : <span class="needs">[NEEDS CONTENT]<br />Photo or figure from the lab</span>}</div>
             <div class="appr-body"><h3>{a.title}</h3><p>{a.text}</p></div>
           </div>
         ))}
@@ -94,6 +94,7 @@ import { findPub } from "../lib/pubs";
   .appr { overflow: hidden; display: flex; flex-direction: column; }
   .appr-img { background: #fff; aspect-ratio: 4/3; display: grid; place-items: center; padding: 12px; }
   .appr-img img { max-height: 100%; object-fit: contain; }
+  .needs { font: 600 0.85rem/1.4 var(--font-head); color: var(--magenta); text-align: center; border: 2px dashed currentColor; border-radius: 12px; padding: 18px; }
   .appr-body { padding: 18px 20px 22px; }
   .appr-body p { color: var(--muted); font-size: 0.95rem; margin: 0; }
   #tools { scroll-margin-top: 70px; }

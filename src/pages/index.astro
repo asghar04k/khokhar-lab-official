@@ -1,22 +1,24 @@
 ---
 import Base from "../layouts/Base.astro";
 import NewsCard from "../components/NewsCard.astro";
+import FeaturedPaper from "../components/FeaturedPaper.astro";
 import Posts from "../components/Posts.astro";
 import { site } from "../data/site";
 import { themes } from "../data/research";
 import { news } from "../data/news";
 import { team } from "../data/team";
-import { pubs, published, onlineUrl, journalOf } from "../lib/pubs";
+import { published, featuredPubs } from "../lib/pubs";
 import { gallery } from "../data/gallery";
 
 const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-const featured = pubs.filter((p) => p.featured).slice(0, 3);
-const strip = gallery.slice(0, 6);
+const featured = featuredPubs.slice(0, 6);
+// Photo strip: people and equipment only (no animals or cage cards).
+const strip = gallery.filter((g) => g.album === "Lab life").slice(0, 6);
 const stats = [
-  { n: `${published.length}+`, l: "publications" },
-  { n: `${team.length + 1}`, l: "current lab members" },
-  { n: "6", l: "open-source tools" },
-  { n: "2018", l: "lab founded" },
+  { n: `${published.length}+`, l: "publications", href: "/publications" },
+  { n: `${team.length + 1}`, l: "current lab members", href: "/people" },
+  { n: "6", l: "open-source tools", href: "/research#tools" },
+  { n: "2018", l: "lab founded", href: "/news" },
 ];
 ---
 <Base>
@@ -24,25 +26,23 @@ const stats = [
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">{site.shortName} · {site.university}</span>
-        <h1>{site.name.replace("NODD", "")}<span class="grad-text">NODD</span></h1>
+        <span class="eyebrow">{site.school} · {site.university}</span>
+        <h1>Khokhar <span class="grad-text">Lab</span></h1>
         <p class="long">{site.longName}</p>
         <p class="lede">{site.tagline}</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/research">Explore our research</a>
-          <a class="btn btn-ghost" href="/team">Meet the team</a>
+          <a class="btn btn-ghost" href="/people">Meet the people</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <img class="h1" src="/images/gallery/fluorescence-section.jpg" alt="" />
-        <img class="h2" src="/images/gallery/coronal-section.jpg" alt="" />
-        <img class="h3" src="/images/gallery/rats.jpg" alt="" />
+        <img src="/images/illustrations/hero.svg" alt="" />
       </div>
     </div>
     <div class="wrap">
-      <dl class="stats">
-        {stats.map((s) => <div><dt>{s.l}</dt><dd>{s.n}</dd></div>)}
-      </dl>
+      <div class="stats">
+        {stats.map((s) => <a href={s.href}><span class="l">{s.l}</span><span class="n">{s.n}</span></a>)}
+      </div>
     </div>
   </section>
 
@@ -76,16 +76,11 @@ const stats = [
   <section class="block band">
     <div class="wrap">
       <div class="section-head">
-        <div><span class="eyebrow">Featured papers</span><h2>Recent highlights</h2></div>
+        <div><span class="eyebrow">Featured papers</span><h2>Highlights from our research</h2></div>
         <a class="btn btn-ghost" href="/publications">All {published.length} publications →</a>
       </div>
       <div class="grid grid-3">
-        {featured.map((p, i) => (
-          <a class="feat card" href={onlineUrl(p)} target="_blank" rel="noopener">
-            <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>
-            <div class="feat-body"><h3>{p.title}</h3><p>{p.blurb}</p></div>
-          </a>
-        ))}
+        {featured.map((p) => <FeaturedPaper pub={p} />)}
       </div>
     </div>
   </section>
@@ -104,7 +99,7 @@ const stats = [
   <section class="block tight">
     <div class="wrap">
       <div class="strip">
-        {strip.map((g) => <a href="/gallery"><img src={g.src} alt={g.caption} loading="lazy" /></a>)}
+        {strip.map((g) => <a href="/gallery" aria-label="Open the photo gallery"><img src={g.src} alt={g.caption} loading="lazy" /></a>)}
       </div>
     </div>
   </section>
@@ -130,20 +125,18 @@ const stats = [
   .hero h1 { margin-bottom: 6px; }
   .long { font: 600 clamp(1.05rem, 2vw, 1.35rem)/1.3 var(--font-head); color: var(--purple); margin-bottom: 18px; }
   :global(:root[data-theme="dark"]) .long { color: var(--accent); }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .long { color: var(--accent); } }
   .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
   .hero-art { position: relative; aspect-ratio: 1.05; max-width: 520px; width: 100%; justify-self: center; }
-  .hero-art img { position: absolute; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); border: 4px solid var(--surface); }
-  .hero-art .h1 { width: 62%; aspect-ratio: 1; top: 0; left: 0; }
-  .hero-art .h2 { width: 52%; aspect-ratio: 1; top: 18%; right: 0; transform: rotate(3deg); }
-  .hero-art .h3 { width: 46%; aspect-ratio: 4/3; bottom: 0; left: 18%; transform: rotate(-3deg); }
+  .hero-art img { width: 100%; height: 100%; object-fit: contain; }
   .stats { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin: 48px 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
   @media (min-width: 760px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-  .stats div { padding: 18px 22px; display: flex; flex-direction: column-reverse; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .stats dd { margin: 0; font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-head); }
-  .stats div:nth-child(1) dd { color: var(--purple); } .stats div:nth-child(2) dd { color: var(--magenta); } .stats div:nth-child(3) dd { color: #0e9f86; } .stats div:nth-child(4) dd { color: #e0703a; }
-  :global(:root[data-theme="dark"]) .stats div:nth-child(1) dd { color: var(--accent); }
-  .stats dt { color: var(--muted); font-size: 0.9rem; }
+  .stats a { text-decoration: none; color: inherit; transition: background .15s; }
+  .stats a:hover { background: var(--surface-2); }
+  .stats a { padding: 18px 22px; display: flex; flex-direction: column-reverse; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stats .n { margin: 0; font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-head); }
+  .stats a:nth-child(1) .n { color: var(--purple); } .stats a:nth-child(2) .n { color: var(--magenta); } .stats a:nth-child(3) .n { color: #0e9f86; } .stats a:nth-child(4) .n { color: #e0703a; }
+  :global(:root[data-theme="dark"]) .stats a:nth-child(1) .n { color: var(--accent); }
+  .stats .l { color: var(--muted); font-size: 0.9rem; }
 
   .pillar { padding: 26px; }
   .pillar .num { font: 700 0.85rem var(--font-head); color: var(--magenta); }
@@ -158,15 +151,6 @@ const stats = [
   .theme h3 { margin: 4px 0 0; font-size: 1.1rem; }
 
   .band { background: var(--surface-2); }
-  .feat { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform .2s; }
-  .feat:hover { transform: translateY(-3px); }
-  .feat-art { aspect-ratio: 16/8; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
-  .feat-art span { font: 600 0.95rem/1.2 var(--font-head); max-width: 80%; }
-  .feat-art b { font: 700 2.4rem/1 var(--font-head); align-self: flex-end; opacity: .9; }
-  .a0 { background: var(--grad); } .a1 { background: var(--grad-cool); } .a2 { background: linear-gradient(135deg, var(--magenta), var(--purple)); }
-  .feat-body { padding: 18px 20px 22px; }
-  .feat-body h3 { font-size: 1.02rem; line-height: 1.35; }
-  .feat-body p { color: var(--muted); font-size: 0.93rem; margin: 0; }
 
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   @media (min-width: 760px) { .strip { grid-template-columns: repeat(6, 1fr); } }

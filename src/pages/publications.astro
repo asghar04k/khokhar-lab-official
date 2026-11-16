@@ -1,15 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import PubItem from "../components/PubItem.astro";
-import { pubs, published, onlineUrl, journalOf } from "../lib/pubs";
+import FeaturedPaper from "../components/FeaturedPaper.astro";
+import { pubs, published, featuredPubs } from "../lib/pubs";
 
-const featured = pubs.filter((p) => p.featured);
+const featured = featuredPubs;
 const list = [...published].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 const submitted = pubs.filter((p) => p.status === "submitted");
 const years = [...new Set(list.map((p) => p.year).filter(Boolean))] as number[];
 const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year === y).length]));
 ---
-<Base title="Publications" description="Publications from the Khokhar Lab (Lab of NODD), Western University.">
+<Base title="Publications" description="Publications from the Khokhar Lab, Western University.">
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">Publications</span>
@@ -22,21 +23,7 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
     <div class="wrap">
       <h2 class="sub">Featured</h2>
       <div class="feat-grid">
-        {featured.map((p, i) => (
-          <article class="feat card">
-            {p.image
-              ? <img src={p.image} alt="" class="feat-img" loading="lazy" />
-              : <div class={`feat-img art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>}
-            <div class="feat-body">
-              <h3>{p.title}</h3>
-              <p>{p.blurb}</p>
-              <div class="acts">
-                {p.pdf && <a class="btn btn-sm btn-primary" href={p.pdf} target="_blank" rel="noopener">PDF</a>}
-                <a class="btn btn-sm btn-ghost" href={onlineUrl(p)} target="_blank" rel="noopener">View online ↗</a>
-              </div>
-            </div>
-          </article>
-        ))}
+        {featured.map((p) => <FeaturedPaper pub={p} />)}
       </div>
     </div>
   </section>
@@ -50,7 +37,7 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
         </div>
         <label class="search">
           <span class="sr-only">Search publications</span>
-          <input id="q" type="search" placeholder="Search titles, authors, journals…" />
+          <input id="q" type="search" placeholder="Search by person, topic, journal or year, e.g. “Kayir” or “Hakan vapour”" />
         </label>
       </div>
       <p class="muted showing" id="showing" aria-live="polite">Showing all {list.length} publications</p>
@@ -83,13 +70,16 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
   const empty = document.getElementById("empty")!;
   let year = "all";
   function apply() {
-    const term = q.value.trim().toLowerCase();
+    // Every word must appear somewhere (title, authors, journal, year, or a lab member's full name).
+    const words = q.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(Boolean);
+    const term = words.join(" ");
     let n = 0;
     groups.forEach((g) => {
       const yearOk = year === "all" || g.dataset.group === year;
       let any = 0;
       g.querySelectorAll<HTMLElement>(".pub").forEach((p) => {
-        const ok = yearOk && (!term || (p.dataset.text ?? "").includes(term));
+        const text = p.dataset.text ?? "";
+        const ok = yearOk && words.every((w) => text.includes(w));
         p.hidden = !ok; if (ok) any++;
       });
       g.hidden = any === 0; n += any;
@@ -111,16 +101,6 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
   .feat-grid { display: grid; gap: 18px; }
   @media (min-width: 680px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1020px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } }
-  .feat { overflow: hidden; display: grid; grid-template-columns: 120px 1fr; }
-  .feat-img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
-  .art { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
-  .art span { font: 600 0.82rem/1.2 var(--font-head); overflow-wrap: anywhere; hyphens: auto; }
-  .art b { font: 700 1.6rem/1 var(--font-head); }
-  .a0 { background: var(--grad); } .a1 { background: var(--grad-cool); } .a2 { background: linear-gradient(135deg, var(--magenta), var(--purple)); }
-  .feat-body { padding: 16px 18px; display: flex; flex-direction: column; }
-  .feat-body h3 { font-family: var(--font-body); font-size: 0.98rem; font-weight: 600; line-height: 1.35; letter-spacing: 0; margin-bottom: 6px; }
-  .feat-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-  .acts { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 
   .controls { position: sticky; top: 68px; z-index: 10; background: var(--bg); padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
   .years { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }

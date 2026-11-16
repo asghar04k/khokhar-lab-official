@@ -4,7 +4,9 @@
 // themes:      the big questions. "how" opens in a drop-down.
 //              keyPapers = the start of a paper title exactly as it
 //              appears in publications.json (first few words is enough).
-// approaches:  the methods grid.
+// approaches:  the methods grid. image "" shows a "photo needed" box
+//              until the lab sends its own picture (no animals or
+//              cage cards in any photo, per Western animal-care policy).
 // tools:       open-source hardware the lab has released.
 // ─────────────────────────────────────────────────────────────
 
@@ -15,7 +17,7 @@ export const themes = [
   {
     title: "Schizophrenia and substance use",
     kicker: "Cracking the chicken-or-egg problem",
-    image: "/images/gallery/coronal-section.jpg",
+    image: "/images/illustrations/theme-schizophrenia.svg",
     summary:
       "People with schizophrenia use alcohol, nicotine and cannabis at much higher rates than everyone else. We test the idea that a shared problem in the brain's reward circuit drives both: it may push at-risk adolescents toward substances, and the substances may in turn bring on psychosis.",
     how: "We model genetic and early-life risk in rats (for example, neurodevelopmental lesion and maternal immune activation models), then measure drinking and drug-taking, record circuit activity with multi-electrode arrays, and image the same animals with functional MRI and MR spectroscopy. We also test whether drugs like clozapine change these circuits.",
@@ -28,7 +30,7 @@ export const themes = [
   {
     title: "Vaping and the adolescent brain",
     kicker: "Why age and sex matter",
-    image: "/images/gallery/rats.jpg",
+    image: "/images/illustrations/theme-vaping.svg",
     summary:
       "E-cigarettes and cannabis vapes reached teenagers faster than research could keep up. We study what vaped nicotine and cannabis, alone and together, do to the developing brain, and whether those changes last into adulthood.",
     how: "We built our own vapour exposure system (OpenVape) so we can deliver realistic doses of commercial e-liquids to adolescent and adult rats and mice. We then track reward learning, withdrawal, cognition and anxiety-like behaviour, and look at brain network connectivity with MRI.",
@@ -41,7 +43,7 @@ export const themes = [
   {
     title: "Cannabis, genes and routes of use",
     kicker: "Vaping, edibles and vulnerability",
-    image: "/images/gallery/fluorescence-section.jpg",
+    image: "/images/illustrations/theme-genes.svg",
     summary:
       "How someone uses cannabis (smoked, vaped or eaten), how old they are, their sex and their genes all change its effects. We study each of these, from large human genetic studies to edible poisoning in rats and pets.",
     how: "We run genome-wide association studies with partners such as 23andMe and the All of Us program, then test top hits like CADM2 in knockout mice. In parallel we compare pharmacokinetics and behaviour after vaped versus edible cannabis, and study accidental cannabis poisoning.",
@@ -54,7 +56,7 @@ export const themes = [
   {
     title: "Open-source neuroscience",
     kicker: "Tools anyone can build",
-    image: "/images/research/two-bottle-choice.jpg",
+    image: "/images/illustrations/theme-opensource.svg",
     summary:
       "Commercial lab equipment is expensive and hard to modify. We design low-cost, 3D-printed, Arduino-based devices, test them carefully and publish the full designs so other labs can build them too.",
     how: "Each tool is validated against standard methods and released with parts lists, code and build instructions. Our lab is part of the OpenBehavior leadership team, and this work received the 2024 Open & Reproducible Science Prize from the Society for Social Neuroscience.",
@@ -70,7 +72,17 @@ export const approaches = [
   {
     title: "Behavioural testing",
     image: "/images/research/behaviour.png",
-    text: "Operant conditioning, self-administration, conditioned avoidance, object recognition, fear conditioning and pre-pulse inhibition, to measure drug-taking alongside cognitive and psychiatric traits.",
+    text: "Operant conditioning, drug discrimination, conditioned avoidance, object recognition, fear conditioning, pre-pulse inhibition and three-chamber sociability, to measure drug-taking alongside cognitive, social and psychiatric traits.",
+  },
+  {
+    title: "Intravenous self-administration",
+    image: "",
+    text: "Animals learn to take a drug through an intravenous line by pressing a lever, the gold-standard model of drug-taking, relapse and motivation.",
+  },
+  {
+    title: "Vapour self-administration",
+    image: "",
+    text: "Animals choose to receive puffs of nicotine or cannabis vapour in our own exposure chambers, so we can study vaping the way people actually use it.",
   },
   {
     title: "Chemogenetics",
@@ -81,6 +93,21 @@ export const approaches = [
     title: "Electrophysiology",
     image: "/images/research/electrophysiology.png",
     text: "Custom multi-electrode arrays record local field potentials from several brain regions at once, so we can see how circuits talk to each other and how drugs change that.",
+  },
+  {
+    title: "Fibre photometry",
+    image: "",
+    text: "A thin optical fibre reads out fluorescent sensors in a chosen brain region, tracking neurotransmitter release and neural activity in real time during behaviour.",
+  },
+  {
+    title: "Calcium imaging",
+    image: "",
+    text: "Imaging calcium signals lets us watch individual neurons fire, and see how drugs change the activity of whole populations of cells.",
+  },
+  {
+    title: "RNA sequencing",
+    image: "",
+    text: "Sequencing the RNA in brain tissue shows which genes are switched on or off, for example in Cadm2 knockout mice or after adolescent drug exposure.",
   },
   {
     title: "MRI and MR spectroscopy",

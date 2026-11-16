@@ -1,6 +1,6 @@
 # Notes for Claude (or any AI assistant) working on this site
 
-This is the Khokhar Lab ("The Lab of NODD") website at Western University. It is a static
+This is the Khokhar Lab website (formerly "The Lab of NODD") at Western University. It is a static
 Astro site. The people who ask for changes are usually lab members, not programmers:
 do the work for them and explain what changed in plain words.
 
@@ -18,6 +18,8 @@ do the work for them and explain what changed in plain words.
 - **Bios written by someone other than the person** get `draft: true` until that person approves them.
 - **Publications**: newest first in `src/data/publications.json`. `*` after a name marks a lab trainee.
   Put a DOI in if you can find it. Only add PDFs that are open access or author versions.
+- **Animal-care policy**: never post photos of animals, and make sure no cage cards, room numbers
+  or animal IDs are visible in any photo. Use illustrations instead.
 - **Privacy**: don't publish personal emails, phone numbers, or photos of anyone who hasn't agreed
   to be on the site. Don't post unpublished data.
 - **Before saying you're done**, run `npm run build` and fix any errors.

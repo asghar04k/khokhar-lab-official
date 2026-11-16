@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A circuit board and a gear, for open-source hardware">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f2683"/><stop offset="1" stop-color="#e8378f"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#b)"/>
+  <rect x="70" y="80" width="170" height="140" rx="14" fill="#12c2a4"/>
+  <rect x="120" y="120" width="70" height="60" rx="6" fill="#2e1453"/>
+  <g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M90 100h20v20M220 100h-20v20M90 200h20v-20M220 200h-20v-20M155 80v-30M155 220v30M240 150h40"/></g>
+  <g fill="#ffc674"><circle cx="155" cy="50" r="7"/><circle cx="155" cy="250" r="7"/></g>
+  <g transform="translate(305 150)">
+    <path d="M-8-44h16l4 12 10 4 11-6 12 12-6 11 4 10 12 4v16l-12 4-4 10 6 11-12 12-11-6-10 4-4 12h-16l-4-12-10-4-11 6-12-12 6-11-4-10-12-4v-16l12-4 4-10-6-11 12-12 11 6 10-4z" fill="#ffc674"/>
+    <circle r="14" fill="#4f2683"/>
+  </g>
+</svg>

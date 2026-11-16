@@ -1,4 +1,4 @@
-# The Lab of NODD website
+# Khokhar Lab website
 
 The new website for the Khokhar Lab (Neurobiology of Dual Disorders), Western University.
 
@@ -12,7 +12,7 @@ You don't need to touch any design code to keep the site up to date.
 | To change… | Edit this file |
 |---|---|
 | Lab name, email, address, X/social links, logo | `src/data/site.ts` |
-| Team members and bios, alumni ("Wall of Fame") | `src/data/team.ts` |
+| People (team members and bios), alumni ("Wall of Fame") | `src/data/team.ts` |
 | Dr. Khokhar's bio and drop-downs (education, awards, service…) | `src/data/pi.ts` |
 | Research themes, methods, open-source tools | `src/data/research.ts` |
 | Publications (and which ones are featured) | `src/data/publications.json` |

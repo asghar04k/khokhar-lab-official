@@ -1,11 +1,14 @@
 // ─────────────────────────────────────────────────────────────
 // GALLERY. Put photos in public/images/gallery/ and add a line.
 // album: "In the lab" or "Lab life" (outings, conferences, celebrations)
+//
+// Western animal-care rule (Hakan, Nov 2026): NO photos of animals, and no
+// cage cards or room/animal information visible anywhere in a photo.
+// Equipment, tissue on slides and people are fine.
 // ─────────────────────────────────────────────────────────────
 
 export const gallery = [
   { src: "/images/gallery/fluorescence-section.jpg", caption: "Fluorescence imaging of a brain section", album: "In the lab" },
-  { src: "/images/gallery/coronal-section.jpg", caption: "A coronal rat brain section", album: "In the lab" },
   { src: "/images/gallery/microscope.jpg", caption: "Slide scanning on the microscope", album: "In the lab" },
   { src: "/images/gallery/stained-slides.jpg", caption: "Stained slides, ready for imaging", album: "In the lab" },
   { src: "/images/gallery/brain-sections-screen.jpg", caption: "Reviewing serial brain sections", album: "In the lab" },
@@ -14,7 +17,6 @@ export const gallery = [
   { src: "/images/gallery/western-blot.jpg", caption: "Western blot analysis", album: "In the lab" },
   { src: "/images/gallery/gel-tank.jpg", caption: "Running a gel", album: "In the lab" },
   { src: "/images/gallery/sample-box.jpg", caption: "Samples, labelled and stored", album: "In the lab" },
-  { src: "/images/gallery/rats.jpg", caption: "Some of our most important lab members", album: "In the lab" },
   { src: "/images/gallery/lab-space.jpg", caption: "Our lab space at Western", album: "In the lab" },
   // ── Lab life (from #lab-outings on Slack) ──
   { src: "/images/gallery/sushi-night-2026.jpg", caption: "Sushi night, November 2026", album: "Lab life" },

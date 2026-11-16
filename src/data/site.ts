@@ -4,9 +4,11 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "The Lab of NODD",
+  name: "Khokhar Lab",
   longName: "Neurobiology of Dual Disorders",
   shortName: "Khokhar Lab",
+  // Older name, no longer used as the main title (Nov 2026 feedback from Hakan).
+  oldName: "The Lab of NODD",
   tagline:
     "We study why addiction and serious mental illness so often show up together, and what that means for treatment.",
   department: "Department of Anatomy and Cell Biology",
@@ -30,9 +32,8 @@ export const site = {
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/research", label: "Research" },
-  { href: "/team", label: "Team" },
+  { href: "/people", label: "People" },
   { href: "/publications", label: "Publications" },
   { href: "/news", label: "News" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Join us" },
+  { href: "/contact", label: "Join / Contact" },
 ];

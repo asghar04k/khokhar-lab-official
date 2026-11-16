@@ -27,7 +27,11 @@
     "doi": null,
     "pdf": null,
     "type": "article",
-    "status": "published"
+    "status": "published",
+    "featured": true,
+    "blurb": "Why psychiatric genetics needs to follow people across the whole lifespan.",
+    "journal": "Biological Psychiatry",
+    "featuredRank": 5
   },
   {
     "year": 2026,
@@ -109,7 +113,9 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "One of the largest genetic studies of cannabis use to date, led by Dr. Hayley Thorpe."
+    "blurb": "One of the largest genetic studies of cannabis use to date, led by Dr. Hayley Thorpe.",
+    "journal": "Molecular Psychiatry",
+    "featuredRank": 1
   },
   {
     "year": 2025,
@@ -186,10 +192,14 @@
     "title": "Randomized Laboratory Study of Single Dose Cannabis, Dronabinol and Placebo in Patients with Schizophrenia and Cannabis Use Disorder",
     "authors": "Brunette, M. F. Roth, R. M., Trask, C, Khokhar, J. Y., Ford, J. C., Park, S. H., Hickey, S. M., Zeffiro, T., Xie, H.",
     "venue": "Schizophrenia Bulletin. 2024 Jun 20:sbae097.",
-    "doi": null,
+    "doi": "10.1093/schbul/sbae097",
     "pdf": null,
     "type": "article",
-    "status": "published"
+    "status": "published",
+    "featured": true,
+    "blurb": "A randomized lab study of a single dose of cannabis or dronabinol in people with schizophrenia and cannabis use disorder.",
+    "journal": "Schizophrenia Bulletin",
+    "featuredRank": 3
   },
   {
     "year": 2024,
@@ -239,9 +249,7 @@
     "doi": null,
     "pdf": null,
     "type": "article",
-    "status": "published",
-    "featured": true,
-    "blurb": "FARESHARE: open-source tracking of drinking in socially housed rats."
+    "status": "published"
   },
   {
     "year": 2024,
@@ -268,12 +276,14 @@
     "title": "Factors Influencing Juul E-Cigarette Nicotine Vapour-Induced Reward, Withdrawal, Pharmacokinetics And Brain Connectivity In Rats: Sex Matters",
     "authors": "Frie, J. A.*, McCunn, P.*, Eed, A., Hassan, A.*, Luciani, K. R.*, Chen, C.*, Tyndale, R. F., Khokhar, J. Y.",
     "venue": "Neuropsychopharmacology 2024 Apr;49(5):782-795.",
-    "doi": null,
+    "doi": "10.1038/s41386-023-01773-3",
     "pdf": null,
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "How age and sex shape the effects of JUUL nicotine vapour on reward, withdrawal and brain connectivity."
+    "blurb": "How sex shapes the effects of JUUL nicotine vapour on reward, withdrawal, drug levels and brain connectivity in rats.",
+    "journal": "Neuropsychopharmacology",
+    "featuredRank": 2
   },
   {
     "year": 2023,
@@ -300,22 +310,28 @@
     "title": "The role of CADM2 in impulsivity is suggested by genome- and phenome-wide association studies in humans, and is further supported by studies of Cadm2 mutant mice",
     "authors": "Sanchez-Roige, S., Jennings, M.V., Thorpe, H.H.A.*, Mallari, J.E., van der Werf, L., Bianchi, S.B.,, Lee, C., Mallard, T.T., Barnes, S.A., Wu, J.Y., Barkley-Levenson, A.M., Boussaty, E.C., Schafer, D.,, Snethlage, C., Babic, Z., Winters, B.D., Watters, K.E., Biederer, T., 23andMe Research Team, Mackillop, J.J., Stephens, D.N., Elson, S.L., Fontanillas, P., Khokhar, J.Y., Young, J.W., Palmer, A.A.",
     "venue": "Translational Psychiatry 2023 May 12;13(1):167.",
-    "doi": null,
+    "doi": "10.1038/s41398-023-02453-y",
     "pdf": null,
     "type": "article",
-    "status": "published"
+    "status": "published",
+    "featured": true,
+    "blurb": "Human genetics and mouse studies point to the CADM2 gene as a driver of impulsivity.",
+    "journal": "Translational Psychiatry",
+    "featuredRank": 4
   },
   {
     "year": 2023,
     "title": "A consensus protocol for functional connectivity analysis in the rat brain",
     "authors": "Grandjean, J.,…, McCunn, P.*,…, Khokhar, J. Y.,…, Chakravarty, M. (209 authors)",
     "venue": "Nat Neurosci. 2023 Apr;26(4):673-681. Featured on Nature Neuroscience Cover.",
-    "doi": null,
+    "doi": "10.1038/s41593-023-01286-8",
     "pdf": null,
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "A community consensus protocol for rat-brain functional connectivity, co-authored with labs worldwide."
+    "blurb": "A community-wide protocol for measuring functional connectivity in the rat brain, co-authored with labs around the world. Featured on the journal's cover.",
+    "journal": "Nature Neuroscience",
+    "featuredRank": 0
   },
   {
     "year": 2023,
@@ -605,9 +621,7 @@
     "doi": null,
     "pdf": null,
     "type": "article",
-    "status": "published",
-    "featured": true,
-    "blurb": "An open-source device that lets any lab expose rodents to e-cigarette vapour."
+    "status": "published"
   },
   {
     "year": 2020,
@@ -737,9 +751,7 @@
     "doi": null,
     "pdf": null,
     "type": "article",
-    "status": "published",
-    "featured": true,
-    "blurb": "A unifying hypothesis for why schizophrenia and substance use so often co-occur."
+    "status": "published"
   },
   {
     "year": 2018,

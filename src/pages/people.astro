@@ -7,10 +7,10 @@ import { pi } from "../data/pi";
 const groups = ["Research staff", "Postdoctoral fellows", "PhD students", "Master's students", "Undergraduate students"] as const;
 const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a-z0-9]+/g, "-");
 ---
-<Base title="Team" description="Meet the people of the Lab of NODD at Western University.">
+<Base title="People" description="Meet the people of the Khokhar Lab at Western University.">
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Team</span>
+      <span class="eyebrow">People</span>
       <h1>The people behind <span class="grad-text">the science</span></h1>
       <p class="lede">Trainees and staff from neuroscience, pharmacology, engineering, genetics and computer science, working together at Western University.</p>
     </div>
@@ -59,6 +59,8 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
                 )}
                 <h3>{m.name}</h3>
                 <p class="role">{m.role}</p>
+                {!m.bio && <p class="needs">[NEEDS CONTENT] bio{m.photo ? "" : " + photo"}</p>}
+                {m.bio && !m.photo && <p class="needs">[NEEDS CONTENT] photo</p>}
                 {m.bio && <button class="btn btn-sm btn-ghost bio-btn" data-open={slug(m.name)}>Open bio</button>}
 
                 {m.bio && (
@@ -78,6 +80,7 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
                         </div>
                       </div>
                     </div>
+                    {m.draft && <p class="needs">[NEEDS CONTENT] Draft written from the CV; waiting for {m.name.replace(/^Dr\.\s*/, "").split(" ")[0]}'s own words.</p>}
                     <p class="bio-text">{m.bio}</p>
                     {m.funFact && <p class="fun"><span>Fun fact</span>{m.funFact}</p>}
                   </dialog>
@@ -101,7 +104,7 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
             <div>
               <strong>{a.name}</strong>
               <span class="muted">{a.was}</span>
-              {a.now && <span class="now">→ {a.now}</span>}
+              {a.now ? <span class="now">→ {a.now}</span> : <span class="needs">[NEEDS CONTENT] where are they now?</span>}
             </div>
           </div>
         ))}
@@ -148,6 +151,7 @@ const slug = (s: string) => s.toLowerCase().replace(/^dr\.\s*/, "").replace(/[^a
   .face :global(.avatar) { transition: transform .3s; }
   button.face:hover :global(.avatar) { transform: scale(1.04); }
   .person h3 { font-size: 1.05rem; margin: 0 0 2px; }
+  .needs { font: 600 0.78rem/1.35 var(--font-head); color: var(--magenta); margin: 0 0 8px; }
   .role { color: var(--muted); font-size: 0.9rem; margin: 0 0 10px; }
   .small .person h3 { font-size: 0.95rem; }
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="A DNA double helix">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12c2a4"/><stop offset="1" stop-color="#3b3fa8"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#b)"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M60 150c35-90 70-90 105 0s70 90 105 0 70-90 105 0" stroke="#fff"/>
+    <path d="M60 150c35 90 70 90 105 0s70-90 105 0 70 90 105 0" stroke="#ffc674"/>
+  </g>
+  <g stroke="#fff" stroke-width="3" opacity=".65">
+    <path d="M85 100v100M112 84v132M140 100v100M190 100v100M218 84v132M245 100v100M295 100v100M322 84v132M350 100v100"/>
+  </g>
+</svg>
