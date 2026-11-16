@@ -8,11 +8,12 @@
 // photo:  put the image in public/images/team/ and write its name,
 //         e.g. "/images/team/jane-doe.jpg". Leave "" to show initials.
 //         Photo priority: a headshot the person uploaded through the
-//         lab Google Form ALWAYS replaces anything else. Colette,
-//         Hannah, Bahar, Isabella, Rosa, Rami, Aisha, Zainab, Belle and
-//         Maryam currently use photos taken
-//         from their LinkedIn profiles (Nov 2026); swap them out as soon
-//         as their form uploads are available.
+//         lab Google Form ALWAYS replaces anything else. These currently
+//         use photos from LinkedIn (Nov 2026): Colette, Hannah, Bahar,
+//         Isabella, Rosa, Rami, Aisha, Zainab, Belle, Maryam, Epue, Simran.
+//         Swap them out as soon as their form uploads are available.
+//         Framing: square, head centred, roughly half the frame tall, with
+//         a little space above the hair (see the existing photos).
 // bio:    a few sentences. Any length works; it opens in a pop-up.
 // email / linkedin / scholar / website: optional, leave "" if none.
 // ─────────────────────────────────────────────────────────────
@@ -20,7 +21,7 @@
 export type Member = {
   name: string;
   role: string;
-  group: "Research staff" | "Postdoctoral fellows" | "Graduate students" | "Undergraduate students" | "Website team";
+  group: "Research staff" | "Postdoctoral fellows" | "PhD students" | "Master's students" | "Undergraduate students";
   photo: string;
   bio: string;
   email?: string;
@@ -84,7 +85,7 @@ export const team: Member[] = [
   {
     name: "Mahmoud Hanafy",
     role: "PhD Candidate",
-    group: "Graduate students",
+    group: "PhD students",
     photo: "",
     bio: "Mahmoud started a PhD in the lab in September 2024, supported by a CHRI Graduate Fellowship and the Jonathan and Joshua Scholarship.",
     draft: true,
@@ -92,7 +93,7 @@ export const team: Member[] = [
   {
     name: "Kendra Loedige",
     role: "PhD Candidate",
-    group: "Graduate students",
+    group: "PhD students",
     photo: "/images/team/kendra-loedige.jpg",
     linkedin: "https://www.linkedin.com/in/kendra-loedige",
     bio: "Kendra joined the lab as an MSc student in 2023 and is now a PhD candidate supported by a CIHR CGS-D. Kendra's work has looked at transcriptomic differences in the Cell adhesion molecule 2 (Cadm2) knockout mouse and at how flavours change nicotine vapour self-administration in adolescent mice.",
@@ -101,7 +102,7 @@ export const team: Member[] = [
   {
     name: "Colette Mahr",
     role: "PhD Candidate",
-    group: "Graduate students",
+    group: "PhD students",
     photo: "/images/team/colette-mahr.jpg",
     linkedin: "https://www.linkedin.com/in/colette-mahr-64510a218",
     bio: "Colette started a PhD in September 2025, supported by a Graduate Studentship for Research in Schizophrenia and Psychosis, after a BA in Neuroscience and Psychology at Macalester College in Minnesota. Colette's research looks at how early immune activation and adolescent cannabis exposure affect neuroinflammation and neural development.",
@@ -110,7 +111,7 @@ export const team: Member[] = [
   {
     name: "Azar Ayaz",
     role: "PhD Student",
-    group: "Graduate students",
+    group: "PhD students",
     photo: "",
     bio: "Azar holds an MSc in Neuroscience from Western University and a BSc in Neuroscience and Cell & Molecular Biology from the University of Toronto. Azar studies synaptic plasticity in the endocannabinoid system, testing whether CB1-mediated suppression of synaptic inhibition in the visual cortex (V2L) and medial prefrontal cortex differs by sex after acute and chronic THC exposure.",
     funFact: "Hiked for five hours on Fairy Meadows, the second most dangerous mountain road in the world.",
@@ -118,7 +119,7 @@ export const team: Member[] = [
   {
     name: "Hannah Nicholson",
     role: "MSc Student",
-    group: "Graduate students",
+    group: "Master's students",
     photo: "/images/team/hannah-nicholson.jpg",
     linkedin: "https://www.linkedin.com/in/hannah-nicholson2003/",
     bio: "Hannah started an MSc in September 2025, supported by a CIHR CGS-M, after a BSc (Hons.) in Life Sciences at Queen's University. Using an operant drug discrimination task, Hannah tests whether different cannabis flowers produce THC-like effects in rats and whether those effects match their labelled THC content.",
@@ -183,17 +184,17 @@ export const team: Member[] = [
       : "",
     bio: "",
   })),
-  // ── Website team (Western MMS students who built this site, 2026) ──
+  // ── MMS basic science rotation students (2026). Their master's is through the
+  //    MMS program, not the lab, so they're listed after the lab's own MSc students.
   ...[
-    { name: "Asghar Khan", photo: "/images/team/asghar-khan.jpg", linkedin: "https://www.linkedin.com/in/asghark/" },
-    { name: "Epue Iluebbey", photo: "/images/team/epue-iluebbey.jpg", linkedin: "https://www.linkedin.com/in/epue-iluebbey-809098236/" },
-    { name: "Jeyany Jeyakumar", photo: "" },
-    { name: "Simran Kaur", photo: "/images/team/simran-kaur.jpg", linkedin: "https://www.linkedin.com/in/simran-kaur-837596333/" },
+    { name: "Asghar Khan", photo: "/images/team/asghar-khan.jpg", linkedin: "https://www.linkedin.com/in/asghark/", bio: "Asghar is a first-year student in Western University's Master of Science in Interdisciplinary Medical Sciences (MMS) program, completing a basic science rotation in the lab in 2026. The rotation team got hands-on experience with core lab techniques, including transcardial perfusions in mice and freezing brain tissue for processing, and also designed and built this website." },
+    { name: "Epue Iluebbey", photo: "/images/team/epue-iluebbey.jpg", linkedin: "https://www.linkedin.com/in/epue-iluebbey-809098236/", bio: "Epue is a first-year student in Western University's Master of Science in Interdisciplinary Medical Sciences (MMS) program, completing a basic science rotation in the lab in 2026. The rotation team got hands-on experience with core lab techniques, including transcardial perfusions in mice and freezing brain tissue for processing, and also designed and built this website." },
+    { name: "Jeyany Jeyakumar", photo: "", bio: "Jeyany is a first-year student in Western University's Master of Science in Interdisciplinary Medical Sciences (MMS) program, completing a basic science rotation in the lab in 2026. The rotation team got hands-on experience with core lab techniques, including transcardial perfusions in mice and freezing brain tissue for processing, and also designed and built this website." },
+    { name: "Simran Kaur", photo: "/images/team/simran-kaur.jpg", linkedin: "https://www.linkedin.com/in/simran-kaur-837596333/", bio: "Simran is a first-year student in Western University's Master of Science in Interdisciplinary Medical Sciences (MMS) program, completing a basic science rotation in the lab in 2026. The rotation team got hands-on experience with core lab techniques, including transcardial perfusions in mice and freezing brain tissue for processing, and also designed and built this website." },
   ].map((m) => ({
     ...m,
-    role: "Website Developer, Western MMS",
-    group: "Website team" as const,
-    bio: "",
+    role: "MMS Student, Basic Science Rotation",
+    group: "Master's students" as const,
   })),
 ];
 
