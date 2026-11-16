@@ -27,7 +27,7 @@ Paper PDFs go in `public/pdfs/`.
 
 ## The easiest way: ask Claude (or any AI coding assistant)
 
-Open this folder in Claude Code and just say what you want, for example:
+Open this folder in Claude Code (setup steps in `HANDOVER.md`) and just say what you want, for example:
 
 - "Add Jane Doe as a new MSc student. Her photo is jane.jpg on my Desktop and here's her bio: …"
 - "Move Hannah Nicholson to alumni. She's now a PhD student at McGill."
@@ -90,5 +90,12 @@ npm run build    # check everything builds before pushing
 
 ## Hosting
 
-The site is a static Astro site. It's hosted on Vercel, connected to the GitHub repository,
-so every push to `main` publishes automatically. The `khokharlab.com` domain points at Vercel.
+The site is a static Astro site. The plan is to host it on Vercel, connected to the GitHub
+repository, so every push to `main` publishes automatically. **Not done yet:** Vercel isn't
+connected, and `khokharlab.com` still points at the old Google Site until the domain owner
+changes its DNS.
+
+## Handing it over
+
+See **`HANDOVER.md`** for a plain-English guide to keeping the site up to date with Claude,
+and **`CLAUDE.md`** for the rules Claude follows when it edits this site.
