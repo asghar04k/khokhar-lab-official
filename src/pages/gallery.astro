@@ -17,8 +17,9 @@ const albums = [...new Set(gallery.map((g) => g.album))];
         <h2 class="album">{a}</h2>
         <div class="masonry">
           {gallery.filter((g) => g.album === a).map((g, i) => (
-            <button class="ph" data-src={g.src} data-cap={g.caption}>
+            <button class="ph" data-src={g.src} data-cap={g.caption} data-video={g.video}>
               <img src={g.src} alt={g.caption} loading="lazy" />
+              {g.video && <span class="play" aria-hidden="true"></span>}
               <span class="cap">{g.caption}</span>
             </button>
           ))}
@@ -29,6 +30,7 @@ const albums = [...new Set(gallery.map((g) => g.album))];
   <dialog id="lb" class="lb">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <img id="lb-img" alt="" />
+    <video id="lb-vid" controls muted playsinline loop preload="none" hidden></video>
     <p id="lb-cap"></p>
   </dialog>
 </Base>
@@ -36,10 +38,16 @@ const albums = [...new Set(gallery.map((g) => g.album))];
 <script>
   const lb = document.getElementById("lb") as HTMLDialogElement;
   const img = document.getElementById("lb-img") as HTMLImageElement;
+  const vid = document.getElementById("lb-vid") as HTMLVideoElement;
   const cap = document.getElementById("lb-cap")!;
   document.querySelectorAll<HTMLButtonElement>(".ph").forEach((b) => b.addEventListener("click", () => {
-    img.src = b.dataset.src!; img.alt = b.dataset.cap!; cap.textContent = b.dataset.cap!; lb.showModal();
+    const v = b.dataset.video;
+    img.hidden = !!v; vid.hidden = !v;
+    if (v) { vid.poster = b.dataset.src!; vid.src = v; vid.play().catch(() => {}); }
+    else { img.src = b.dataset.src!; img.alt = b.dataset.cap!; }
+    cap.textContent = b.dataset.cap!; lb.showModal();
   }));
+  lb.addEventListener("close", () => { vid.pause(); vid.removeAttribute("src"); vid.load(); });
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 </script>
 
@@ -55,7 +63,10 @@ const albums = [...new Set(gallery.map((g) => g.album))];
   @media (hover: none) { .cap { opacity: 1; } }
   .lb { border: 0; padding: 0; background: transparent; max-width: min(1100px, 94vw); max-height: 92vh; }
   .lb::backdrop { background: rgb(10 5 20 / .88); }
-  .lb img { max-height: 82vh; width: auto; margin: 0 auto; border-radius: 12px; }
+  .lb img, .lb video { max-height: 82vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 12px; display: block; }
+  .lb [hidden] { display: none; }
+  .play { position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: rgb(255 255 255 / .9); box-shadow: 0 4px 14px rgb(18 10 32 / .35); pointer-events: none; }
+  .play::after { content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #120a20; }
   .lb p { color: #fff; text-align: center; margin: 12px 0 0; }
   .close { position: fixed; top: 16px; right: 18px; width: 44px; height: 44px; border-radius: 999px; border: 0; background: #fff; color: #120a20; font-size: 1.6rem; cursor: pointer; }
 </style>

@@ -1,9 +1,12 @@
 // ─────────────────────────────────────────────────────────────
 // GALLERY. Put photos in public/images/gallery/ and add a line.
 // album: "In the lab" or "Lab life" (outings, conferences, celebrations)
+// Videos: put the .mp4 in public/videos/ and a still from it in
+// public/images/gallery/, then add  video: "/videos/name.mp4"  to the line.
+// Keep clips short, silent and small (720p, a few MB at most).
 // ─────────────────────────────────────────────────────────────
 
-export const gallery = [
+export const gallery: { src: string; caption: string; album: string; video?: string }[] = [
   { src: "/images/gallery/fluorescence-section.jpg", caption: "Fluorescence imaging of a brain section", album: "In the lab" },
   { src: "/images/gallery/coronal-section.jpg", caption: "A coronal rat brain section", album: "In the lab" },
   { src: "/images/gallery/microscope.jpg", caption: "Slide scanning on the microscope", album: "In the lab" },
@@ -15,6 +18,10 @@ export const gallery = [
   { src: "/images/gallery/gel-tank.jpg", caption: "Running a gel", album: "In the lab" },
   { src: "/images/gallery/sample-box.jpg", caption: "Samples, labelled and stored", album: "In the lab" },
   { src: "/images/gallery/lab-space.jpg", caption: "Our lab space at Western", album: "In the lab" },
+  // ── Videos (Apr 2026 shoot; clips with no animals, cage cards or room info) ──
+  { src: "/images/gallery/bmrf-hakan-facility.jpg", video: "/videos/bmrf-hakan-facility.mp4", caption: "Dr. Khokhar in the research facility, April 2026", album: "In the lab" },
+  { src: "/images/gallery/bmrf-corridor-walk.jpg", video: "/videos/bmrf-corridor-walk.mp4", caption: "Dr. Khokhar and Dr. Kayir on a facility walk-through", album: "In the lab" },
+  { src: "/images/gallery/bmrf-hakan-talk.jpg", video: "/videos/bmrf-hakan-talk.mp4", caption: "Dr. Khokhar on set for the lab's video shoot, April 2026", album: "In the lab" },
   // ── Lab life (from #lab-outings on Slack) ──
   { src: "/images/gallery/sushi-night-2026.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
   { src: "/images/gallery/sushi-night-2026-b.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
@@ -22,6 +29,7 @@ export const gallery = [
   { src: "/images/gallery/night-out-2026-b.jpg", caption: "A lab night out, June 2026", album: "Lab life" },
   { src: "/images/gallery/pub-night-2026.jpg", caption: "Pub night, June 2026", album: "Lab life" },
   { src: "/images/gallery/open-mic.jpg", caption: "Open mic night", album: "Lab life" },
+  { src: "/images/gallery/open-mic-b.jpg", caption: "Open mic night", album: "Lab life" },
   { src: "/images/gallery/sugar-bush-group.jpg", caption: "Kinsmen Fanshawe Sugar Bush", album: "Lab life" },
   { src: "/images/gallery/sugar-bush-wagon.jpg", caption: "Wagon ride at the sugar bush", album: "Lab life" },
   { src: "/images/gallery/sugar-bush-trail.jpg", caption: "Out on the trails", album: "Lab life" },
@@ -32,6 +40,8 @@ export const gallery = [
   { src: "/images/gallery/lab-dinner.jpg", caption: "Lab dinner", album: "Lab life" },
   { src: "/images/gallery/lab-dinner-2024.jpg", caption: "Lab dinner, April 2024", album: "Lab life" },
   { src: "/images/gallery/picnic-lunch.jpg", caption: "Lab lunch", album: "Lab life" },
+  { src: "/images/gallery/lab-lunch-2024.jpg", caption: "Lab lunch, May 2024", album: "Lab life" },
+  { src: "/images/gallery/coffee-break.jpg", caption: "Coffee break with the lab", album: "Lab life" },
 ];
 
 // ─────────────────────────────────────────────────────────────
