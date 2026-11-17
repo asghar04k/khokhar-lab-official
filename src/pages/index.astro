@@ -36,7 +36,7 @@ const stats = [
       <div class="hero-art" aria-hidden="true">
         <img class="h1" src="/images/gallery/fluorescence-section.jpg" alt="" />
         <img class="h2" src="/images/gallery/coronal-section.jpg" alt="" />
-        <img class="h3" src="/images/gallery/rats.jpg" alt="" />
+        <img class="h3" src="/images/gallery/microscope.jpg" alt="" />
       </div>
     </div>
     <div class="wrap">
@@ -82,7 +82,9 @@ const stats = [
       <div class="grid grid-3">
         {featured.map((p, i) => (
           <a class="feat card" href={onlineUrl(p)} target="_blank" rel="noopener">
-            <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>
+            {p.image
+              ? <img class="feat-shot" src={p.image} alt={`${p.title}, as it appears on the journal website`} loading="lazy" />
+              : <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>}
             <div class="feat-body"><h3>{p.title}</h3><p>{p.blurb}</p></div>
           </a>
         ))}
@@ -160,6 +162,7 @@ const stats = [
   .band { background: var(--surface-2); }
   .feat { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform .2s; }
   .feat:hover { transform: translateY(-3px); }
+  .feat-shot { width: 100%; aspect-ratio: 16/8; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
   .feat-art { aspect-ratio: 16/8; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
   .feat-art span { font: 600 0.95rem/1.2 var(--font-head); max-width: 80%; }
   .feat-art b { font: 700 2.4rem/1 var(--font-head); align-self: flex-end; opacity: .9; }

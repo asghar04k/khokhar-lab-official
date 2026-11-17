@@ -14,7 +14,6 @@ export const gallery = [
   { src: "/images/gallery/western-blot.jpg", caption: "Western blot analysis", album: "In the lab" },
   { src: "/images/gallery/gel-tank.jpg", caption: "Running a gel", album: "In the lab" },
   { src: "/images/gallery/sample-box.jpg", caption: "Samples, labelled and stored", album: "In the lab" },
-  { src: "/images/gallery/rats.jpg", caption: "Some of our most important lab members", album: "In the lab" },
   { src: "/images/gallery/lab-space.jpg", caption: "Our lab space at Western", album: "In the lab" },
   // ── Lab life (from #lab-outings on Slack) ──
   { src: "/images/gallery/sushi-night-2026.jpg", caption: "Sushi night, November 2026", album: "Lab life" },

@@ -28,7 +28,7 @@ export const themes = [
   {
     title: "Vaping and the adolescent brain",
     kicker: "Why age and sex matter",
-    image: "/images/gallery/rats.jpg",
+    image: "/images/gallery/brain-sections-screen.jpg",
     summary:
       "E-cigarettes and cannabis vapes reached teenagers faster than research could keep up. We study what vaped nicotine and cannabis, alone and together, do to the developing brain, and whether those changes last into adulthood.",
     how: "We built our own vapour exposure system (OpenVape) so we can deliver realistic doses of commercial e-liquids to adolescent and adult rats and mice. We then track reward learning, withdrawal, cognition and anxiety-like behaviour, and look at brain network connectivity with MRI.",

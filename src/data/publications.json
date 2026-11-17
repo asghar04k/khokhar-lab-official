@@ -607,7 +607,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "An open-source device that lets any lab expose rodents to e-cigarette vapour."
+    "blurb": "An open-source device that lets any lab expose rodents to e-cigarette vapour.",
+    "image": "/images/publications/openvape-eneuro.png"
   },
   {
     "year": 2020,
