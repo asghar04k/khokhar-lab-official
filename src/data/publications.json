@@ -109,7 +109,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "One of the largest genetic studies of cannabis use to date, led by Dr. Hayley Thorpe."
+    "blurb": "One of the largest genetic studies of cannabis use to date, led by Dr. Hayley Thorpe.",
+    "image": "/images/publications/cannabis-gwas-molecular-psychiatry.png"
   },
   {
     "year": 2025,
@@ -241,7 +242,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "FARESHARE: open-source tracking of drinking in socially housed rats."
+    "blurb": "FARESHARE: open-source tracking of drinking in socially housed rats.",
+    "image": "/images/publications/fareshare-npp-dpn.png"
   },
   {
     "year": 2024,
@@ -273,7 +275,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "How age and sex shape the effects of JUUL nicotine vapour on reward, withdrawal and brain connectivity."
+    "blurb": "How age and sex shape the effects of JUUL nicotine vapour on reward, withdrawal and brain connectivity.",
+    "image": "/images/publications/juul-neuropsychopharmacology.png"
   },
   {
     "year": 2023,
@@ -315,7 +318,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "A community consensus protocol for rat-brain functional connectivity, co-authored with labs worldwide."
+    "blurb": "A community consensus protocol for rat-brain functional connectivity, co-authored with labs worldwide.",
+    "image": "/images/publications/consensus-nature-neuroscience.png"
   },
   {
     "year": 2023,
@@ -740,7 +744,8 @@
     "type": "article",
     "status": "published",
     "featured": true,
-    "blurb": "A unifying hypothesis for why schizophrenia and substance use so often co-occur."
+    "blurb": "A unifying hypothesis for why schizophrenia and substance use so often co-occur.",
+    "image": "/images/publications/schizophrenia-schizophrenia-research.png"
   },
   {
     "year": 2018,

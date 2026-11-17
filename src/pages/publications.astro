@@ -113,7 +113,8 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
   @media (min-width: 1020px) { .feat-grid { grid-template-columns: repeat(3, 1fr); } }
   .feat { overflow: hidden; display: grid; grid-template-columns: 120px 1fr; }
   .feat-img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; }
-  .feat-img.shot { grid-column: 1 / -1; height: auto; min-height: 0; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
+  .feat:has(.shot) { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .feat-img.shot { grid-column: 1 / -1; height: auto; min-height: 0; aspect-ratio: 16/9; padding: 6px; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); }
   .art { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
   .art span { font: 600 0.82rem/1.2 var(--font-head); overflow-wrap: anywhere; hyphens: auto; }
   .art b { font: 700 1.6rem/1 var(--font-head); }
