@@ -42,6 +42,7 @@ export const gallery: { src: string; caption: string; album: string; video?: str
   { src: "/images/gallery/picnic-lunch.jpg", caption: "Lab lunch", album: "Lab life" },
   { src: "/images/gallery/lab-lunch-2024.jpg", caption: "Lab lunch, May 2024", album: "Lab life" },
   { src: "/images/gallery/coffee-break.jpg", caption: "Coffee break with the lab", album: "Lab life" },
+  { src: "/images/gallery/lab-coat-art.jpg", caption: "A Khokhar Lab coat, decorated by the lab", album: "Lab life" },
 ];
 
 // ─────────────────────────────────────────────────────────────
