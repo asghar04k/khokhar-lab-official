@@ -206,7 +206,7 @@ export type Alum = { name: string; was: string; now: string; photo?: string };
 
 export const alumni: Alum[] = [
   { name: "Dr. Richard Quansah Amissah", was: "Postdoctoral Fellow, 2020–2025", now: "", photo: "/images/team/richard-quansah-amissah.jpg" },
-  { name: "Dr. Patrick McCunn", was: "Postdoctoral Fellow, 2021–2024", now: "Running an investment-training company [NEEDS CONTENT: confirm]", photo: "/images/team/patrick-mccunn.jpg" },
+  { name: "Dr. Patrick McCunn", was: "Postdoctoral Fellow, 2021–2024", now: "Runs his own company offering investment training", photo: "/images/team/patrick-mccunn.jpg" },
   { name: "Dr. Jude Frie", was: "PhD, 2019–2024", now: "Medical Physics Resident, UBC", photo: "/images/team/jude-frie.jpg" },
   { name: "Dr. Bryan Jenkins", was: "PhD, 2018–2022", now: "Postdoctoral Fellow, Johns Hopkins", photo: "/images/team/bryan-jenkins.jpg" },
   { name: "Dr. Emily Sullivan", was: "PhD (co-advised), 2017–2022", now: "Postdoctoral Fellow, UNC-Chapel Hill" },
@@ -226,7 +226,7 @@ export const alumni: Alum[] = [
   { name: "Ahmad Hassan", was: "Undergraduate researcher, 2021", now: "MD student, University of Calgary" },
   { name: "Omar Anany", was: "Undergraduate researcher, 2022", now: "MD student, University of Ottawa" },
   { name: "Sonia Persaud", was: "Undergraduate researcher, 2024", now: "MD student, Queen's University" },
-  { name: "Jaiden Smith", was: "Undergraduate researcher, 2021", now: "Medical school [NEEDS CONTENT: which school]", photo: "/images/team/jaiden-smith.jpg" },
+  { name: "Jaiden Smith", was: "Undergraduate researcher, 2021", now: "Medical student", photo: "/images/team/jaiden-smith.jpg" },
   { name: "Larissa Kouroukis", was: "Undergraduate researcher, 2022", now: "", photo: "/images/team/larissa-kouroukis.jpg" },
   { name: "Cara Suggett", was: "Undergraduate researcher, 2021", now: "Ottawa [NEEDS CONTENT: program or role]", photo: "/images/team/cara-suggett.jpg" },
   { name: "Emma Robertson", was: "Undergraduate researcher", now: "DVM student, Ontario Veterinary College", photo: "/images/team/emma-robertson.jpg" },
