@@ -3,7 +3,7 @@
 // album: "In the lab" or "Lab life" (outings, conferences, celebrations)
 // Videos: put the .mp4 in public/videos/ and a still from it in
 // public/images/gallery/, then add  video: "/videos/name.mp4"  to the line.
-// Keep clips short, silent and small (720p, a few MB at most).
+// Keep clips short and small (720p, a few MB at most).
 // ─────────────────────────────────────────────────────────────
 
 export const gallery: { src: string; caption: string; album: string; video?: string }[] = [

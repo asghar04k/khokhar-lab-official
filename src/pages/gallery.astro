@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { gallery } from "../data/gallery";
 const albums = [...new Set(gallery.map((g) => g.album))];
 ---
-<Base title="Gallery" description="Photos from the Lab of NODD.">
+<Base title="Gallery" description="Photos from the Khokhar Lab.">
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">Gallery</span>
@@ -30,7 +30,7 @@ const albums = [...new Set(gallery.map((g) => g.album))];
   <dialog id="lb" class="lb">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <img id="lb-img" alt="" />
-    <video id="lb-vid" controls muted playsinline loop preload="none" hidden></video>
+    <video id="lb-vid" controls playsinline loop preload="none" hidden></video>
     <p id="lb-cap"></p>
   </dialog>
 </Base>

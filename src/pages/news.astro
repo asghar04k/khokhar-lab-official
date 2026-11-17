@@ -6,7 +6,7 @@ import { news } from "../data/news";
 const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
 const years = [...new Set(items.map((n) => n.date.slice(0, 4)))];
 ---
-<Base title="News" description="Awards, papers, defences and lab life from the Lab of NODD.">
+<Base title="News" description="Awards, papers, defences and lab life from the Khokhar Lab.">
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">News</span>

@@ -36,6 +36,18 @@ export function findPub(titleStart: string) {
   return pubs.find((p) => p.title.toLowerCase().startsWith(t)) ?? pubs.find((p) => p.title.toLowerCase().includes(t));
 }
 
+/** Search text: title, authors, journal, year, plus the full names of lab members
+ *  whose surname appears in the author list (so "Hakan Kayir" finds "Kayir, H."). */
+export function searchText(p: Pub, people: string[]) {
+  const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ");
+  const authors = norm(p.authors);
+  const extra = people.filter((n) => {
+    const last = norm(n.replace(/^Dr\.\s*/, "")).trim().split(/\s+/).pop()!;
+    return last.length > 2 && new RegExp(`\\b${last}\\b`).test(authors);
+  });
+  return norm(`${p.title} ${p.authors} ${p.venue} ${p.year ?? ""} ${extra.join(" ")}`).replace(/\s+/g, " ");
+}
+
 export function journalOf(p: Pub) {
   return p.venue.split(/[.(;]|\s\d/)[0].replace(/,$/, "").trim();
 }

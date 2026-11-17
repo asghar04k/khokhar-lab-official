@@ -48,7 +48,7 @@ import { findPub } from "../lib/pubs";
       <div class="grid grid-4" style="margin-top:28px">
         {approaches.map((a) => (
           <div class="appr card">
-            <div class="appr-img"><img src={a.image} alt="" loading="lazy" /></div>
+            {a.image && <div class="appr-img"><img src={a.image} alt="" loading="lazy" /></div>}
             <div class="appr-body"><h3>{a.title}</h3><p>{a.text}</p></div>
           </div>
         ))}

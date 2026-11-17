@@ -186,7 +186,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "2023-07",
-    title: "The NODD Lab goes to the GRC in Barcelona",
+    title: "The lab goes to the GRC in Barcelona",
     body: "Jibran served as Vice-Chair, Abdalla was elected 2025 GRS Chair, and Hayley won Most Active Participant and Best Poster.",
     tag: "Event",
   },
@@ -204,7 +204,7 @@ export const news: NewsItem[] = [
   },
   {
     date: "2021-12",
-    title: "The NODD Lab is moving to Western",
+    title: "The Khokhar Lab is moving to Western",
     body: "Dr. Khokhar joined Western University's Department of Anatomy & Cell Biology, and the lab began its move from Guelph to London, Ontario.",
     tag: "People",
   },

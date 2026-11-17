@@ -13,7 +13,7 @@ const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3
 const featured = pubs.filter((p) => p.featured).slice(0, 3);
 const strip = gallery.slice(0, 6);
 const stats = [
-  { n: `${published.length}+`, l: "publications" },
+  { n: `${published.length}+`, l: "publications", href: "/publications" },
   { n: `${team.length + 1}`, l: "current lab members" },
   { n: "6", l: "open-source tools" },
   { n: "2018", l: "lab founded" },
@@ -25,7 +25,7 @@ const stats = [
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">{site.shortName} · {site.university}</span>
-        <h1>{site.name.replace("NODD", "")}<span class="grad-text">NODD</span></h1>
+        <h1>Khokhar <span class="grad-text">Lab</span></h1>
         <p class="long">{site.longName}</p>
         <p class="lede">{site.tagline}</p>
         <div class="cta-row">
@@ -41,7 +41,7 @@ const stats = [
     </div>
     <div class="wrap">
       <dl class="stats">
-        {stats.map((s) => <div><dt>{s.l}</dt><dd>{s.n}</dd></div>)}
+        {stats.map((s) => <div><dt>{s.l}</dt><dd>{s.href ? <a href={s.href}>{s.n}</a> : s.n}</dd></div>)}
       </dl>
     </div>
   </section>
@@ -146,6 +146,8 @@ const stats = [
   .stats div:nth-child(1) dd { color: var(--purple); } .stats div:nth-child(2) dd { color: var(--magenta); } .stats div:nth-child(3) dd { color: #0e9f86; } .stats div:nth-child(4) dd { color: #e0703a; }
   :global(:root[data-theme="dark"]) .stats div:nth-child(1) dd { color: var(--accent); }
   .stats dt { color: var(--muted); font-size: 0.9rem; }
+  .stats dd a { color: inherit; text-decoration: none; }
+  .stats dd a:hover { text-decoration: underline; }
 
   .pillar { padding: 26px; }
   .pillar .num { font: 700 0.85rem var(--font-head); color: var(--magenta); }

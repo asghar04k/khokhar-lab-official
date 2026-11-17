@@ -4,7 +4,8 @@
 // themes:      the big questions. "how" opens in a drop-down.
 //              keyPapers = the start of a paper title exactly as it
 //              appears in publications.json (first few words is enough).
-// approaches:  the methods grid.
+// approaches:  the methods grid. Leave image "" until the lab sends its own photo
+//              (the card then shows just the text).
 // tools:       open-source hardware the lab has released.
 // ─────────────────────────────────────────────────────────────
 
@@ -70,7 +71,17 @@ export const approaches = [
   {
     title: "Behavioural testing",
     image: "/images/research/behaviour.png",
-    text: "Operant conditioning, self-administration, conditioned avoidance, object recognition, fear conditioning and pre-pulse inhibition, to measure drug-taking alongside cognitive and psychiatric traits.",
+    text: "Operant conditioning, drug discrimination, conditioned avoidance, object recognition, fear conditioning, pre-pulse inhibition and three-chamber sociability, to measure drug-taking alongside cognitive, social and psychiatric traits.",
+  },
+  {
+    title: "Intravenous self-administration",
+    image: "",
+    text: "Animals learn to take a drug through an intravenous line by pressing a lever, the gold-standard model of drug-taking, relapse and motivation.",
+  },
+  {
+    title: "Vapour self-administration",
+    image: "",
+    text: "Animals choose to receive puffs of nicotine or cannabis vapour in our own exposure chambers, so we can study vaping the way people actually use it.",
   },
   {
     title: "Chemogenetics",
@@ -81,6 +92,21 @@ export const approaches = [
     title: "Electrophysiology",
     image: "/images/research/electrophysiology.png",
     text: "Custom multi-electrode arrays record local field potentials from several brain regions at once, so we can see how circuits talk to each other and how drugs change that.",
+  },
+  {
+    title: "Fibre photometry",
+    image: "",
+    text: "A thin optical fibre reads out fluorescent sensors in a chosen brain region, tracking neurotransmitter release and neural activity in real time during behaviour.",
+  },
+  {
+    title: "Calcium imaging",
+    image: "",
+    text: "Imaging calcium signals lets us watch individual neurons fire, and see how drugs change the activity of whole populations of cells.",
+  },
+  {
+    title: "RNA sequencing",
+    image: "",
+    text: "Sequencing the RNA in brain tissue shows which genes are switched on or off, for example in Cadm2 knockout mice or after adolescent drug exposure.",
   },
   {
     title: "MRI and MR spectroscopy",

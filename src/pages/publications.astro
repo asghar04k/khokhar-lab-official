@@ -9,7 +9,7 @@ const submitted = pubs.filter((p) => p.status === "submitted");
 const years = [...new Set(list.map((p) => p.year).filter(Boolean))] as number[];
 const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year === y).length]));
 ---
-<Base title="Publications" description="Publications from the Khokhar Lab (Lab of NODD), Western University.">
+<Base title="Publications" description="Publications from the Khokhar Lab, Western University.">
   <section class="page-hero">
     <div class="wrap">
       <span class="eyebrow">Publications</span>
@@ -83,13 +83,14 @@ const counts = Object.fromEntries(years.map((y) => [y, list.filter((p) => p.year
   const empty = document.getElementById("empty")!;
   let year = "all";
   function apply() {
-    const term = q.value.trim().toLowerCase();
+    const term = q.value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").trim();
+    const words = term.split(/\s+/).filter(Boolean);
     let n = 0;
     groups.forEach((g) => {
       const yearOk = year === "all" || g.dataset.group === year;
       let any = 0;
       g.querySelectorAll<HTMLElement>(".pub").forEach((p) => {
-        const ok = yearOk && (!term || (p.dataset.text ?? "").includes(term));
+        const ok = yearOk && words.every((w) => (p.dataset.text ?? "").includes(w));
         p.hidden = !ok; if (ok) any++;
       });
       g.hidden = any === 0; n += any;

@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  name: "The Lab of NODD",
+  name: "Khokhar Lab",
   longName: "Neurobiology of Dual Disorders",
   shortName: "Khokhar Lab",
   tagline:

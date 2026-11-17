@@ -42,7 +42,7 @@ export const team: Member[] = [
     role: "Research Associate & Lab Manager",
     group: "Research staff",
     photo: "/images/team/hakan-kayir.jpg",
-    bio: "Dr. Kayir completed his undergraduate training at Gulhane Military Medical Academy (GATA) in Turkey, and his PhD in Medical Pharmacology under the supervision of Prof. Tayfun Uzbay, with a dissertation on the relationship and co-morbidity between addiction and schizophrenia. He completed a post-doctoral fellowship in the Department of Psychiatry at the University of California San Diego with Prof. Athina Markou. He then worked as an Associate Professor of Medical Pharmacology at GATA, and as a researcher at Commat Ltd. and Norosaglik Inc. He has been the lab's Research Associate and Lab Manager since 2020.",
+    bio: "Dr. Kayir completed his undergraduate training at Gulhane Military Medical Academy (GATA) in Turkey, and his PhD in Medical Pharmacology under the supervision of Prof. Tayfun Uzbay, with a dissertation on the relationship and co-morbidity between addiction and schizophrenia. He completed a post-doctoral fellowship in the Department of Psychiatry at the University of California San Diego with Prof. Athina Markou. He then worked as an Associate Professor of Medical Pharmacology at GATA, and as a researcher at Commat Ltd. and Norosaglik Inc. He has been the lab's Research Associate and Lab Manager since 2020, first at the University of Guelph and, since the lab's 2022 move, at Western University.",
   },
 
   // ── Postdoctoral fellows ───────────────────────────────────
@@ -83,20 +83,20 @@ export const team: Member[] = [
 
   // ── Graduate students ──────────────────────────────────────
   {
-    name: "Mahmoud Hanafy",
-    role: "PhD Candidate",
-    group: "PhD students",
-    photo: "",
-    bio: "Mahmoud started a PhD in the lab in September 2024, supported by a CHRI Graduate Fellowship and the Jonathan and Joshua Scholarship.",
-    draft: true,
-  },
-  {
     name: "Kendra Loedige",
     role: "PhD Candidate",
     group: "PhD students",
     photo: "/images/team/kendra-loedige.jpg",
     linkedin: "https://www.linkedin.com/in/kendra-loedige",
     bio: "Kendra joined the lab as an MSc student in 2023 and is now a PhD candidate supported by a CIHR CGS-D. Kendra's work has looked at transcriptomic differences in the Cell adhesion molecule 2 (Cadm2) knockout mouse and at how flavours change nicotine vapour self-administration in adolescent mice.",
+    draft: true,
+  },
+  {
+    name: "Mahmoud Hanafy",
+    role: "PhD Candidate",
+    group: "PhD students",
+    photo: "",
+    bio: "Mahmoud started a PhD in the lab in September 2024, supported by a CHRI Graduate Fellowship and the Jonathan and Joshua Scholarship.",
     draft: true,
   },
   {
@@ -206,7 +206,7 @@ export type Alum = { name: string; was: string; now: string; photo?: string };
 
 export const alumni: Alum[] = [
   { name: "Dr. Richard Quansah Amissah", was: "Postdoctoral Fellow, 2020–2025", now: "", photo: "/images/team/richard-quansah-amissah.jpg" },
-  { name: "Dr. Patrick McCunn", was: "Postdoctoral Fellow, 2021–2024", now: "", photo: "/images/team/patrick-mccunn.jpg" },
+  { name: "Dr. Patrick McCunn", was: "Postdoctoral Fellow, 2021–2024", now: "Runs his own company offering investment training", photo: "/images/team/patrick-mccunn.jpg" },
   { name: "Dr. Jude Frie", was: "PhD, 2019–2024", now: "Medical Physics Resident, UBC", photo: "/images/team/jude-frie.jpg" },
   { name: "Dr. Bryan Jenkins", was: "PhD, 2018–2022", now: "Postdoctoral Fellow, Johns Hopkins", photo: "/images/team/bryan-jenkins.jpg" },
   { name: "Dr. Emily Sullivan", was: "PhD (co-advised), 2017–2022", now: "Postdoctoral Fellow, UNC-Chapel Hill" },
@@ -226,7 +226,7 @@ export const alumni: Alum[] = [
   { name: "Ahmad Hassan", was: "Undergraduate researcher, 2021", now: "MD student, University of Calgary" },
   { name: "Omar Anany", was: "Undergraduate researcher, 2022", now: "MD student, University of Ottawa" },
   { name: "Sonia Persaud", was: "Undergraduate researcher, 2024", now: "MD student, Queen's University" },
-  { name: "Jaiden Smith", was: "Undergraduate researcher, 2021", now: "", photo: "/images/team/jaiden-smith.jpg" },
+  { name: "Jaiden Smith", was: "Undergraduate researcher, 2021", now: "Medical student", photo: "/images/team/jaiden-smith.jpg" },
   { name: "Larissa Kouroukis", was: "Undergraduate researcher, 2022", now: "", photo: "/images/team/larissa-kouroukis.jpg" },
   { name: "Cara Suggett", was: "Undergraduate researcher, 2021", now: "", photo: "/images/team/cara-suggett.jpg" },
   { name: "Emma Robertson", was: "Undergraduate researcher", now: "DVM student, Ontario Veterinary College", photo: "/images/team/emma-robertson.jpg" },
