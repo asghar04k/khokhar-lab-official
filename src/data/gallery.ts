@@ -8,6 +8,8 @@
 
 export const gallery: { src: string; caption: string; album: string; video?: string }[] = [
   { src: "/images/gallery/fluorescence-section.jpg", caption: "Fluorescence imaging of a brain section", album: "In the lab" },
+  { src: "/images/gallery/fluorescence-scan-whole.jpg", caption: "Fluorescence scan of a full brain section", album: "In the lab" },
+  { src: "/images/gallery/fluorescence-scan-hemisphere.jpg", caption: "Fluorescence scan of a brain hemisphere", album: "In the lab" },
   { src: "/images/gallery/coronal-section.jpg", caption: "A coronal rat brain section", album: "In the lab" },
   { src: "/images/gallery/microscope.jpg", caption: "Slide scanning on the microscope", album: "In the lab" },
   { src: "/images/gallery/stained-slides.jpg", caption: "Stained slides, ready for imaging", album: "In the lab" },
@@ -43,6 +45,7 @@ export const gallery: { src: string; caption: string; album: string; video?: str
   { src: "/images/gallery/lab-lunch-2024.jpg", caption: "Lab lunch, May 2024", album: "Lab life" },
   { src: "/images/gallery/coffee-break.jpg", caption: "Coffee break with the lab", album: "Lab life" },
   { src: "/images/gallery/lab-coat-art.jpg", caption: "A Khokhar Lab coat, decorated by the lab", album: "Lab life" },
+  { src: "/images/gallery/lab-coat-worn.jpg", caption: "Wearing the decorated Khokhar Lab coat", album: "Lab life" },
 ];
 
 // ─────────────────────────────────────────────────────────────
