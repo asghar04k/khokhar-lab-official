@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import NewsCard from "../components/NewsCard.astro";
 import Posts from "../components/Posts.astro";
-import { site } from "../data/site";
+import { site, heroVideos } from "../data/site";
+import FeaturedCarousel from "../components/FeaturedCarousel.astro";
 import { themes } from "../data/research";
 import { news } from "../data/news";
 import { team } from "../data/team";
@@ -10,7 +11,6 @@ import { pubs, published, onlineUrl, journalOf } from "../lib/pubs";
 import { gallery } from "../data/gallery";
 
 const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-const featured = pubs.filter((p) => p.featured).slice(0, 3);
 const strip = gallery.slice(0, 6);
 const stats = [
   { n: `${published.length}+`, l: "publications", href: "/publications" },
@@ -20,8 +20,13 @@ const stats = [
 ];
 ---
 <Base>
-  <section class="hero">
-    <div class="glow" aria-hidden="true"></div>
+  <section class:list={["hero", { "has-video": heroVideos.length > 0 }]}>
+    {heroVideos.length > 0 ? (
+      <div class="hero-video" aria-hidden="true" data-clips={JSON.stringify(heroVideos)}>
+        <video muted playsinline autoplay preload="auto" poster={heroVideos[0].poster} src={heroVideos[0].src}></video>
+        <div class="scrim"></div>
+      </div>
+    ) : <div class="glow" aria-hidden="true"></div>}
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">{site.shortName} · {site.university}</span>
@@ -33,16 +38,26 @@ const stats = [
           <a class="btn btn-ghost" href="/team">Meet the team</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      {heroVideos.length === 0 && <div class="hero-art" aria-hidden="true">
         <img class="h1" src="/images/gallery/fluorescence-section.jpg" alt="" />
         <img class="h2" src="/images/gallery/coronal-section.jpg" alt="" />
         <img class="h3" src="/images/gallery/microscope.jpg" alt="" />
-      </div>
+      </div>}
     </div>
     <div class="wrap">
       <dl class="stats">
         {stats.map((s) => <div><dt>{s.l}</dt><dd>{s.href ? <a href={s.href}>{s.n}</a> : s.n}</dd></div>)}
       </dl>
+    </div>
+  </section>
+
+  <section class="block band featured">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Featured papers</span><h2>Recent highlights</h2></div>
+        <a class="btn btn-ghost" href="/publications">All {published.length} publications →</a>
+      </div>
+      <FeaturedCarousel id="home-featured" />
     </div>
   </section>
 
@@ -73,24 +88,6 @@ const stats = [
     </div>
   </section>
 
-  <section class="block band">
-    <div class="wrap">
-      <div class="section-head">
-        <div><span class="eyebrow">Featured papers</span><h2>Recent highlights</h2></div>
-        <a class="btn btn-ghost" href="/publications">All {published.length} publications →</a>
-      </div>
-      <div class="grid grid-3">
-        {featured.map((p, i) => (
-          <a class="feat card" href={onlineUrl(p)} target="_blank" rel="noopener">
-            {p.image
-              ? <img class="feat-shot" src={p.image} alt={`${p.title}, as it appears on the journal website`} loading="lazy" />
-              : <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>}
-            <div class="feat-body"><h3>{p.title}</h3><p>{p.blurb}</p></div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <section class="block">
     <div class="wrap">
@@ -124,7 +121,38 @@ const stats = [
   </section>
 </Base>
 
+<script>
+  // Homepage video: play the clips one after another, on a loop.
+  const box = document.querySelector<HTMLElement>(".hero-video");
+  const v = box?.querySelector("video");
+  if (box && v) {
+    const clips: { src: string; poster: string }[] = JSON.parse(box.dataset.clips || "[]");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still) { v.removeAttribute("autoplay"); v.pause(); }
+    let i = 0;
+    v.addEventListener("ended", () => {
+      i = (i + 1) % clips.length;
+      v.src = clips[i].src; v.poster = clips[i].poster;
+      v.play().catch(() => {});
+    });
+    if (clips.length === 1) v.loop = true;
+  }
+</script>
+
 <style>
+  .hero.has-video { min-height: min(86vh, 760px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 120px; color: #fff; }
+  .hero-video { position: absolute; inset: 0; }
+  .hero-video video { width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(18 10 32 / .35) 0%, rgb(18 10 32 / .55) 55%, rgb(18 10 32 / .85) 100%); }
+  .has-video .hero-grid { grid-template-columns: 1fr; max-width: 760px; margin: 0; }
+  .has-video .eyebrow { color: var(--mango); }
+  .has-video .long { color: #e9dcff; }
+  .has-video .lede { color: rgb(255 255 255 / .88); }
+  .has-video .grad-text { background-image: linear-gradient(120deg, #d6b8ff, var(--coral) 55%, var(--mango)); }
+  .has-video .btn-ghost { color: #fff; border-color: rgb(255 255 255 / .55); }
+  .has-video .stats { background: rgb(255 255 255 / .94); color: #1d1430; }
+  .has-video .stats dt { color: #5d5470; }
+  .featured { padding-top: clamp(40px, 6vw, 64px); }
   .hero { position: relative; overflow: hidden; padding: clamp(40px, 7vw, 90px) 0 40px; }
   .glow { position: absolute; inset: -30% -10% auto auto; width: 70vw; height: 70vw; max-width: 900px; max-height: 900px; background: radial-gradient(closest-side, color-mix(in srgb, var(--magenta) 30%, transparent), transparent 70%), radial-gradient(closest-side at 30% 70%, color-mix(in srgb, var(--sea) 25%, transparent), transparent 70%); filter: blur(30px); pointer-events: none; }
   .hero-grid { position: relative; display: grid; gap: 40px; align-items: center; }

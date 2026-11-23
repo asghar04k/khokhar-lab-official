@@ -27,6 +27,21 @@ export const site = {
   },
 };
 
+// ─────────────────────────────────────────────────────────────
+// HOMEPAGE VIDEO. Clips play one after another, muted, behind the top
+// of the home page only (Dr. Khokhar's request, Nov 17 meeting).
+// Put the .mp4 in public/videos/ and add a line. Keep clips short
+// (10–30 s), with no animals, close-up faces, cage cards or room numbers.
+// Empty the list ( heroVideos = [] ) to go back to the photo collage.
+// Clips he picked from the USB: 15, 13, 19, 20, and Hakan setting up the
+// boxes, e.g.  { src: "/videos/clip-15.mp4", poster: "/images/gallery/clip-15.jpg" },
+// ─────────────────────────────────────────────────────────────
+export const heroVideos: { src: string; poster: string }[] = [
+  { src: "/videos/bmrf-hakan-facility.mp4", poster: "/images/gallery/bmrf-hakan-facility.jpg" },
+  { src: "/videos/bmrf-corridor-walk.mp4", poster: "/images/gallery/bmrf-corridor-walk.jpg" },
+  { src: "/videos/bmrf-hakan-talk.mp4", poster: "/images/gallery/bmrf-hakan-talk.jpg" },
+];
+
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/research", label: "Research" },

@@ -1,0 +1,61 @@
+---
+// Featured papers as a sideways-scrolling carousel. Used on the home and research pages.
+// Which papers appear: set "featured": true in src/data/publications.json.
+import { pubs, onlineUrl, journalOf } from "../lib/pubs";
+const { id = "featured" } = Astro.props as { id?: string };
+const featured = pubs.filter((p) => p.featured);
+---
+<div class="carousel" data-carousel>
+  <div class="track" id={`${id}-track`} tabindex="0" aria-label="Featured papers">
+    {featured.map((p, i) => (
+      <a class="feat card" href={onlineUrl(p)} target="_blank" rel="noopener">
+        {p.image
+          ? <img class="feat-shot" src={p.image} alt={`${p.title}, as it appears on the journal website`} loading="lazy" />
+          : <div class={`feat-art a${i % 3}`}><span>{journalOf(p)}</span><b>{p.year}</b></div>}
+        <div class="feat-body">
+          <span class="meta">{journalOf(p)} · {p.year}</span>
+          <h3>{p.title}</h3>
+          {p.blurb && <p>{p.blurb}</p>}
+        </div>
+      </a>
+    ))}
+  </div>
+  <div class="nav">
+    <button type="button" class="arrow" data-dir="-1" aria-label="Previous papers">←</button>
+    <button type="button" class="arrow" data-dir="1" aria-label="Next papers">→</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((c) => {
+    const track = c.querySelector<HTMLElement>(".track")!;
+    c.querySelectorAll<HTMLButtonElement>(".arrow").forEach((b) =>
+      b.addEventListener("click", () => {
+        const card = track.querySelector<HTMLElement>(".feat");
+        const step = card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
+        track.scrollBy({ left: Number(b.dataset.dir) * step, behavior: "smooth" });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: thin; }
+  @media (min-width: 700px) { .track { grid-auto-columns: calc((100% - 20px) / 2); } }
+  @media (min-width: 1000px) { .track { grid-auto-columns: calc((100% - 40px) / 3); } }
+  .track > * { scroll-snap-align: start; }
+  .nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+  .arrow { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+  .arrow:hover { border-color: var(--accent); }
+  .feat { overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: transform .2s; }
+  .feat:hover { transform: translateY(-3px); }
+  .feat-shot { width: 100%; aspect-ratio: 16/8; padding: 6px; object-fit: contain; background: #fff; border-bottom: 1px solid var(--line); }
+  .feat-art { aspect-ratio: 16/8; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+  .feat-art span { font: 600 0.95rem/1.2 var(--font-head); max-width: 80%; }
+  .feat-art b { font: 700 2.4rem/1 var(--font-head); align-self: flex-end; opacity: .9; }
+  .a0 { background: var(--grad); } .a1 { background: var(--grad-cool); } .a2 { background: linear-gradient(135deg, var(--magenta), var(--purple)); }
+  .feat-body { padding: 16px 20px 22px; }
+  .meta { display: block; font-size: 0.8rem; font-weight: 600; color: var(--magenta); margin-bottom: 6px; }
+  .feat-body h3 { font-size: 1.05rem; line-height: 1.35; }
+  .feat-body p { color: var(--muted); font-size: 0.93rem; margin: 0; }
+</style>

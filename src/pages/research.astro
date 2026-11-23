@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import PubItem from "../components/PubItem.astro";
 import { researchIntro, themes, approaches, tools } from "../data/research";
 import { findPub } from "../lib/pubs";
+import FeaturedCarousel from "../components/FeaturedCarousel.astro";
 ---
 <Base title="Research" description={researchIntro}>
   <section class="page-hero">
@@ -15,6 +16,16 @@ import { findPub } from "../lib/pubs";
         <a href="#approaches">Our methods</a>
         <a href="#tools">Open-source tools</a>
       </nav>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Featured papers</span><h2>Highlights from the lab</h2></div>
+        <a class="btn btn-ghost" href="/publications">All publications →</a>
+      </div>
+      <FeaturedCarousel id="research-featured" />
     </div>
   </section>
 
