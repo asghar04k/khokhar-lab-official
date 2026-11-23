@@ -8,10 +8,10 @@
 // photo:  put the image in public/images/team/ and write its name,
 //         e.g. "/images/team/jane-doe.jpg". Leave "" to show initials.
 //         Photo priority: a headshot the person uploaded through the
-//         lab Google Form ALWAYS replaces anything else. These currently
-//         use photos from LinkedIn (Nov 2026): Colette, Hannah, Bahar,
-//         Isabella, Rosa, Rami, Aisha, Zainab, Belle, Maryam, Epue, Simran.
-//         Swap them out as soon as their form uploads are available.
+//         lab Google Form ALWAYS replaces anything else. Form uploads (Nov 23):
+//         Hayley, Rami, Azar, Colette, Hannah, Sara, Bahar, Isabella, Rosa,
+//         Zainab, Kayla, Adnan. Still from LinkedIn: Aisha, Belle, Maryam,
+//         Epue, Simran (swap when they upload through the form).
 //         Framing: square, head centred, roughly half the frame tall, with
 //         a little space above the hair (see the existing photos).
 // bio:    a few sentences. Any length works; it opens in a pop-up.
@@ -45,6 +45,15 @@ export const team: Member[] = [
     bio: "Dr. Kayir completed his undergraduate training at Gulhane Military Medical Academy (GATA) in Turkey, and his PhD in Medical Pharmacology under the supervision of Prof. Tayfun Uzbay, with a dissertation on the relationship and co-morbidity between addiction and schizophrenia. He completed a post-doctoral fellowship in the Department of Psychiatry at the University of California San Diego with Prof. Athina Markou. He then worked as an Associate Professor of Medical Pharmacology at GATA, and as a researcher at Commat Ltd. and Norosaglik Inc. He has been the lab's Research Associate and Lab Manager since 2020, first at the University of Guelph and, since the lab's 2022 move, at Western University.",
   },
 
+  {
+    name: "Adnan Alzoibi",
+    role: "Research Assistant",
+    group: "Research staff",
+    photo: "/images/team/adnan-al-zoibi.jpg",
+    bio: "Adnan has a background in Health Science and is interested in neuropharmacology, substance use and behavioural testing. Adnan's project uses rat models to study how nicotine is experienced differently depending on how it's delivered, such as vaping compared with injection, which involves behavioural training and testing. Adnan also helps with the lab's molecular biology work.",
+    linkedin: "https://www.linkedin.com/in/adnan-alzoibi-813a40182",
+    funFact: "Loves weightlifting and swimming.",
+  },
   // ── Postdoctoral fellows ───────────────────────────────────
   {
     name: "Dr. Abdalla Albeely",
@@ -112,7 +121,7 @@ export const team: Member[] = [
     name: "Azar Ayaz",
     role: "PhD Student",
     group: "PhD students",
-    photo: "",
+    photo: "/images/team/azar-ayaz.jpg",
     bio: "Azar holds an MSc in Neuroscience from Western University and a BSc in Neuroscience and Cell & Molecular Biology from the University of Toronto. Azar studies synaptic plasticity in the endocannabinoid system, testing whether CB1-mediated suppression of synaptic inhibition in the visual cortex (V2L) and medial prefrontal cortex differs by sex after acute and chronic THC exposure.",
     funFact: "Hiked for five hours on Fairy Meadows, the second most dangerous mountain road in the world.",
   },
@@ -141,7 +150,7 @@ export const team: Member[] = [
     name: "Sara Zaza",
     role: "Undergraduate Research Assistant",
     group: "Undergraduate students",
-    photo: "",
+    photo: "/images/team/sara-zaza.jpg",
     linkedin: "https://www.linkedin.com/in/sara-zaza-a73650268",
     orcid: "https://orcid.org/0009-0001-6736-4672",
     bio: "Sara is studying Clinical Kinesiology with a minor in Medical Cell Biology. In the lab, Sara supports behavioural neuroscience projects with rodent behaviour scoring, Western blotting, brain sectioning, immunohistochemistry, genotyping and drug-related behavioural experiments, and is especially interested in how exercise affects the nervous system.",
@@ -165,10 +174,27 @@ export const team: Member[] = [
     bio: "Rosa is completing a BMSc in Interdisciplinary Medical Science with a minor in Medical Cell Biology. Rosa's independent study looks at how the timing of adolescent cannabis exposure changes behaviour and the brain in rodents, and Rosa helps with experiments, neuroimaging analysis and data interpretation.",
     funFact: "Runs on caffeine.",
   },
+  {
+    name: "Zainab Siddiqui",
+    role: "Undergraduate Research Assistant",
+    group: "Undergraduate students",
+    photo: "/images/team/zainab-siddiqui.jpg",
+    bio: "Zainab is an Electrical and Biomedical Engineering student (BESc) at Western who works on the hardware side of the lab's research. Zainab builds and tests FARESHARE fluid-tracking modules and has assembled and troubleshot an Arduino-based sleep and activity tracking system adapted from the open-source COMPASS framework. Zainab also helps with technical tasks around the lab and with other students' projects.",
+    linkedin: "https://www.linkedin.com/in/zainab-siddiqui-148a9a344",
+    funFact: "Once chased by a dog and scratched by a cat, so robots seemed like the safer option!",
+  },
+  {
+    name: "Kayla G. Martins",
+    role: "Undergraduate Thesis Student",
+    group: "Undergraduate students",
+    photo: "/images/team/kayla-martins.jpg",
+    bio: "Kayla is an Honours Specialization in Neuroscience student at Western and a thesis student in the lab. Kayla's thesis looks at how nicotine and cannabinoid vapour affect functional brain connectivity, through a mega-analysis of resting-state functional MRI studies in adolescent rodents.",
+    linkedin: "https://www.linkedin.com/in/kayla-martins-55kgm55",
+    funFact: "Plays on the Western softball team.",
+  },
   ...[
     "Aisha Siddiqui",
     "Lillian Zheng",
-    "Zainab Siddiqui",
     "Siyeon You",
     "Maryam Al-Sabawi",
     "Belle Yuen",
@@ -179,7 +205,7 @@ export const team: Member[] = [
     group: "Undergraduate students" as const,
     // Photos from LinkedIn (Nov 2026) for those confirmed in the lab;
     // replace with form uploads when available.
-    photo: ["Aisha Siddiqui", "Zainab Siddiqui", "Belle Yuen", "Maryam Al-Sabawi"].includes(name)
+    photo: ["Aisha Siddiqui", "Belle Yuen", "Maryam Al-Sabawi"].includes(name)
       ? `/images/team/${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`
       : "",
     bio: "",
