@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import PubItem from "../components/PubItem.astro";
 import { researchIntro, themes, approaches, tools } from "../data/research";
 import { findPub } from "../lib/pubs";
-import FeaturedCarousel from "../components/FeaturedCarousel.astro";
+import FeaturedRing from "../components/FeaturedRing.astro";
 ---
 <Base title="Research" description={researchIntro}>
   <section class="page-hero">
@@ -11,11 +11,6 @@ import FeaturedCarousel from "../components/FeaturedCarousel.astro";
       <span class="eyebrow">Research</span>
       <h1>Why do addiction and mental illness go <span class="grad-text">hand in hand?</span></h1>
       <p class="lede">{researchIntro}</p>
-      <nav class="jump" aria-label="Research themes">
-        {themes.map((t, i) => <a href={`#theme-${i + 1}`}>{t.title}</a>)}
-        <a href="#approaches">Our methods</a>
-        <a href="#tools">Open-source tools</a>
-      </nav>
     </div>
   </section>
 
@@ -25,7 +20,7 @@ import FeaturedCarousel from "../components/FeaturedCarousel.astro";
         <div><span class="eyebrow">Featured papers</span><h2>Highlights from the lab</h2></div>
         <a class="btn btn-ghost" href="/publications">All publications →</a>
       </div>
-      <FeaturedCarousel id="research-featured" />
+      <FeaturedRing />
     </div>
   </section>
 
@@ -86,9 +81,6 @@ import FeaturedCarousel from "../components/FeaturedCarousel.astro";
 </Base>
 
 <style>
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .jump a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); font-size: 0.92rem; font-weight: 500; }
-  .jump a:hover { border-color: var(--accent); }
   .theme { scroll-margin-top: 70px; }
   .theme.alt { background: var(--surface-2); }
   .theme-grid { display: grid; gap: 32px; align-items: center; }
