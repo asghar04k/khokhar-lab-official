@@ -33,13 +33,18 @@ export const site = {
 // Put the .mp4 in public/videos/ and add a line. Keep clips short
 // (10–30 s), with no animals, close-up faces, cage cards or room numbers.
 // Empty the list ( heroVideos = [] ) to go back to the photo collage.
-// Clips he picked from the USB: 15, 13, 19, 20, and Hakan setting up the
-// boxes, e.g.  { src: "/videos/clip-15.mp4", poster: "/images/gallery/clip-15.jpg" },
+// Sound: clips start muted; the "Sound" button on the video turns it on.
+// These are Dr. Khokhar's picks from the USB (fixed versions, Nov 24),
+// shrunk to 720p. Originals: Downloads/🔬 Research/Khokhar Lab/Fixed videos (USB, Nov 24).
+// Clip 12 is cut to its first 25 s because an animal is visible in the chamber later on.
 // ─────────────────────────────────────────────────────────────
 export const heroVideos: { src: string; poster: string }[] = [
-  { src: "/videos/bmrf-hakan-facility.mp4", poster: "/images/gallery/bmrf-hakan-facility.jpg" },
-  { src: "/videos/bmrf-corridor-walk.mp4", poster: "/images/gallery/bmrf-corridor-walk.jpg" },
-  { src: "/videos/bmrf-hakan-talk.mp4", poster: "/images/gallery/bmrf-hakan-talk.jpg" },
+  { src: "/videos/lab-vapour-tank.mp4", poster: "/images/gallery/lab-vapour-tank.jpg" },     // USB 15
+  { src: "/videos/lab-chambers.mp4", poster: "/images/gallery/lab-chambers.jpg" },           // USB 13
+  { src: "/videos/lab-hakan-setup.mp4", poster: "/images/gallery/lab-hakan-setup.jpg" },     // USB 17, Hakan setting up the boxes
+  { src: "/videos/lab-tank-assembly.mp4", poster: "/images/gallery/lab-tank-assembly.jpg" }, // USB 12 (first 25 s)
+  { src: "/videos/lab-monitoring.mp4", poster: "/images/gallery/lab-monitoring.jpg" },       // USB 19
+  { src: "/videos/lab-watching.mp4", poster: "/images/gallery/lab-watching.jpg" },           // USB 20
 ];
 
 export const nav = [
