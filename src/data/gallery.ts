@@ -25,6 +25,9 @@ export const gallery: { src: string; caption: string; album: string; video?: str
   { src: "/images/gallery/bmrf-corridor-walk.jpg", video: "/videos/bmrf-corridor-walk.mp4", caption: "Dr. Khokhar and Dr. Kayir on a facility walk-through", album: "In the lab" },
   { src: "/images/gallery/bmrf-hakan-talk.jpg", video: "/videos/bmrf-hakan-talk.mp4", caption: "Dr. Khokhar on set for the lab's video shoot, April 2026", album: "In the lab" },
   // ── Lab life (from #lab-outings on Slack) ──
+  // From Rosa Cha on Slack, Nov 24 (a third photo, of a rat meme on a phone, left out: no animals)
+  { src: "/images/gallery/lab-run.jpg", caption: "A 5 km lab run", album: "Lab life" },
+  { src: "/images/gallery/lab-coat-thank-you.jpg", caption: "A hand-drawn Khokhar Lab coat, made as a thank-you gift", album: "Lab life" },
   { src: "/images/gallery/sushi-night-2026.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
   { src: "/images/gallery/sushi-night-2026-b.jpg", caption: "Sushi night, November 2026", album: "Lab life" },
   { src: "/images/gallery/night-out-2026.jpg", caption: "A lab night out, June 2026", album: "Lab life" },
