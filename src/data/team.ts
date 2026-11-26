@@ -45,15 +45,6 @@ export const team: Member[] = [
     bio: "Dr. Kayir completed his undergraduate training at Gulhane Military Medical Academy (GATA) in Turkey, and his PhD in Medical Pharmacology under the supervision of Prof. Tayfun Uzbay, with a dissertation on the relationship and co-morbidity between addiction and schizophrenia. He completed a post-doctoral fellowship in the Department of Psychiatry at the University of California San Diego with Prof. Athina Markou. He then worked as an Associate Professor of Medical Pharmacology at GATA, and as a researcher at Commat Ltd. and Norosaglik Inc. He has been the lab's Research Associate and Lab Manager since 2020, first at the University of Guelph and, since the lab's 2022 move, at Western University.",
   },
 
-  {
-    name: "Adnan Alzoibi",
-    role: "Research Assistant",
-    group: "Research staff",
-    photo: "/images/team/adnan-al-zoibi.jpg",
-    bio: "Adnan has a background in Health Science and is interested in neuropharmacology, substance use and behavioural testing. Adnan's project uses rat models to study how nicotine is experienced differently depending on how it's delivered, such as vaping compared with injection, which involves behavioural training and testing. Adnan also helps with the lab's molecular biology work.",
-    linkedin: "https://www.linkedin.com/in/adnan-alzoibi-813a40182",
-    funFact: "Loves weightlifting and swimming.",
-  },
   // ── Postdoctoral fellows ───────────────────────────────────
   {
     name: "Dr. Abdalla Albeely",
@@ -191,6 +182,15 @@ export const team: Member[] = [
     bio: "Kayla is an Honours Specialization in Neuroscience student at Western and a thesis student in the lab. Kayla's thesis looks at how nicotine and cannabinoid vapour affect functional brain connectivity, through a mega-analysis of resting-state functional MRI studies in adolescent rodents.",
     linkedin: "https://www.linkedin.com/in/kayla-martins-55kgm55",
     funFact: "Plays on the Western softball team.",
+  },
+  {
+    name: "Adnan Alzoibi",
+    role: "Undergraduate Research Assistant",
+    group: "Undergraduate students",
+    photo: "/images/team/adnan-al-zoibi.jpg",
+    bio: "Adnan has a background in Health Science and is interested in neuropharmacology, substance use and behavioural testing. Adnan's project uses rat models to study how nicotine is experienced differently depending on how it's delivered, such as vaping compared with injection, which involves behavioural training and testing. Adnan also helps with the lab's molecular biology work.",
+    linkedin: "https://www.linkedin.com/in/adnan-alzoibi-813a40182",
+    funFact: "Loves weightlifting and swimming.",
   },
   ...[
     "Aisha Siddiqui",
