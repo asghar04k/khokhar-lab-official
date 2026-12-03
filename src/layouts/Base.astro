@@ -3,7 +3,7 @@ import "../styles/global.css";
 import { site, nav } from "../data/site";
 interface Props { title?: string; description?: string }
 const { title, description = site.tagline } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.longName}`;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.university}`;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const year = new Date().getFullYear();
 ---
@@ -33,7 +33,7 @@ const year = new Date().getFullYear();
         <span class="logo"><img src={site.logo} alt="" width="40" height="40" /></span>
         <span class="brand-text">
           <strong>{site.name}</strong>
-          <small>{site.longName} · {site.university}</small>
+          <small>{site.university}</small>
         </span>
       </a>
       <nav class="nav" id="nav" aria-label="Main">
@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
     <div class="wrap foot">
       <div>
         <strong class="foot-name">{site.name}</strong>
-        <p class="muted">{site.longName}<br />{site.department}<br />{site.school}, {site.university}</p>
+        <p class="muted">{site.department}<br />{site.school}, {site.university}</p>
       </div>
       <div>
         <h4>Visit</h4>

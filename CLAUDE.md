@@ -1,6 +1,6 @@
 # Notes for Claude (or any AI assistant) working on this site
 
-This is the official Khokhar Lab website ("The Lab of NODD", Western University), live at
+This is the official Khokhar Lab website (Western University), live at
 **https://www.khokharlab.com**. It is a static Astro site. It is looked after by two people:
 
 - **Dr. Jibran Khokhar** (lab PI, site owner): GitHub `jibrankhokhar-rgb`. He owns the code and the hosting.
@@ -29,6 +29,7 @@ from the latest version (see "Every session" below).
 
 ## Rules the lab has set
 
+- **Name**: the lab is "Khokhar Lab" only. Don't use its former name or acronym anywhere on the site.
 - **Never delete a person.** When someone leaves, move them to `alumni` in `src/data/team.ts`
   with where they went next, if known.
 - **Groups in `team.ts`**: Research staff (currently only Dr. Hakan Kayir), Postdoctoral fellows,
@@ -38,8 +39,8 @@ from the latest version (see "Every session" below).
   photo. Team photos are square, head centred, about half the frame tall, a little space above
   the hair. Lowercase-hyphenated file names (`jane-doe.jpg`). Resize to at most 1600px and strip
   location data before adding (`sips -Z 1600 file.jpg` on a Mac).
-- **No animals** in any photo or video on the site: no animals, cage cards, cage racks or room
-  numbers. Check every frame of a video before adding it, and trim it if needed.
+- **No lab animals** in any photo or video on the site: no lab animals, cage cards, cage racks or room
+  numbers. Other animals (such as the horses at a lab outing) are fine. Check every frame of a video before adding it, and trim it if needed.
 - **Privacy**: no personal emails or phone numbers, no photos of anyone who hasn't agreed to be
   on the site, no unpublished data.
 - **Publications**: newest first in `src/data/publications.json`. `*` after a name marks a lab

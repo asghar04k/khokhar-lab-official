@@ -5,7 +5,6 @@
 
 export const site = {
   name: "Khokhar Lab",
-  longName: "Neurobiology of Dual Disorders",
   shortName: "Khokhar Lab",
   tagline:
     "We study why addiction and serious mental illness so often show up together, and what that means for treatment.",

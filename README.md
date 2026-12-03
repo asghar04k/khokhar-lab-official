@@ -1,6 +1,6 @@
-# The Lab of NODD website
+# Khokhar Lab website
 
-The new website for the Khokhar Lab (Neurobiology of Dual Disorders), Western University.
+The new website for the Khokhar Lab, Western University.
 
 All the words, people, papers and photos live in a handful of plain files in **`src/data/`**.
 You don't need to touch any design code to keep the site up to date.
