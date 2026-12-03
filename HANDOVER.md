@@ -5,10 +5,9 @@ hands it over. You don't need to know how to code.
 
 ## What you're getting
 
-- **The code**: a GitHub repository (currently `asghar04k/khokhar-lab-site`; it will be moved to
-  or shared with the account the lab picks).
-- **The hosting**: Vercel (free). Once it's connected, the live site rebuilds by itself a minute
-  after every change on GitHub.
+- **The code**: the GitHub repository `asghar04k/khokhar-lab-official` (Dr. Khokhar has write access).
+- **The hosting**: Vercel (free), project `khokhar-lab-official`. The live site
+  (www.khokharlab.com) rebuilds by itself a minute after every change on GitHub.
 - **The words, people, papers and photos** sit in a few plain files in `src/data/`
   (see the table in `README.md`).
 
@@ -50,6 +49,7 @@ photo framing, privacy, check the build before pushing).
 
 ## Who to ask
 
-- Lab manager / site owner: _to be decided with Hakan and Dr. Khokhar_
-- Domain (khokharlab.com) and DNS: _to be confirmed_
+- Site owner: Dr. Jibran Khokhar
+- Website help: Asghar Khan
+- Domain (khokharlab.com): GoDaddy, DNS pointed at Vercel
 - Original build: the Dopaminions MMS capstone group, Western University (2026)

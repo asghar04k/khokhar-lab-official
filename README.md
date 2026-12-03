@@ -90,10 +90,10 @@ npm run build    # check everything builds before pushing
 
 ## Hosting
 
-The site is a static Astro site. The plan is to host it on Vercel, connected to the GitHub
-repository, so every push to `main` publishes automatically. **Not done yet:** Vercel isn't
-connected, and `khokharlab.com` still points at the old Google Site until the domain owner
-changes its DNS.
+Live at **https://www.khokharlab.com**. The code is on GitHub (`asghar04k/khokhar-lab-official`)
+and hosted on Vercel (project `khokhar-lab-official`): every push to `main` goes live by itself
+about a minute later, and other branches get a preview link. The domain is registered at GoDaddy,
+with its DNS pointed at Vercel.
 
 ## Handing it over
 

@@ -23,7 +23,8 @@ const stats = [
   <section class:list={["hero", { "has-video": heroVideos.length > 0 }]}>
     {heroVideos.length > 0 ? (
       <div class="hero-video" aria-hidden="true" data-clips={JSON.stringify(heroVideos)}>
-        <video muted disablepictureinpicture playsinline autoplay preload="auto" poster={heroVideos[0].poster} src={heroVideos[0].src}></video>
+        <video class="on" muted disablepictureinpicture playsinline autoplay preload="auto" poster={heroVideos[0].poster} src={heroVideos[0].src}></video>
+        <video muted disablepictureinpicture playsinline preload="auto"></video>
         <div class="scrim"></div>
       </div>
     ) : <div class="glow" aria-hidden="true"></div>}
@@ -123,27 +124,51 @@ const stats = [
 
 <script>
   // Homepage video: play the clips one after another, on a loop.
+  // Two stacked <video> layers: the next clip loads in the hidden layer and
+  // fades in over the current one, so there's no black flash between clips.
   const box = document.querySelector<HTMLElement>(".hero-video");
-  const v = box?.querySelector("video");
-  if (box && v) {
+  const layers = box ? Array.from(box.querySelectorAll("video")) : [];
+  if (box && layers.length === 2) {
     const clips: { src: string; poster: string }[] = JSON.parse(box.dataset.clips || "[]");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still) { v.removeAttribute("autoplay"); v.pause(); }
-    let i = 0;
-    v.addEventListener("ended", () => {
-      i = (i + 1) % clips.length;
-      v.src = clips[i].src; v.poster = clips[i].poster;
-      v.play().catch(() => {});
-    });
-    if (clips.length === 1) v.loop = true;
-
+    let [front, back] = layers;
+    if (still) { front.removeAttribute("autoplay"); front.pause(); }
+    else if (clips.length === 1) front.loop = true;
+    else {
+      let i = 0;
+      const FADE = 0.7; // seconds before the end to start the next clip
+      const load = () => { back.src = clips[(i + 1) % clips.length].src; back.load(); };
+      load();
+      let switching = false;
+      const next = () => {
+        if (switching) return;
+        // Next clip not loaded yet: hold this one (it rests on its last frame) until it is.
+        if (back.readyState < 3) { back.addEventListener("canplay", next, { once: true }); return; }
+        switching = true;
+        i = (i + 1) % clips.length;
+        back.currentTime = 0;
+        back.play().catch(() => {});
+        back.classList.add("on"); front.classList.remove("on");
+        const old = front; front = back; back = old;
+        setTimeout(() => { back.pause(); load(); switching = false; }, 900);
+      };
+      for (const v of layers) {
+        v.addEventListener("timeupdate", () => {
+          if (v === front && v.duration && v.duration - v.currentTime < FADE) next();
+        });
+        v.addEventListener("ended", () => { if (v === front) next(); });
+      }
+    }
   }
 </script>
 
 <style>
   .hero.has-video { min-height: min(86vh, 760px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 120px; color: #fff; }
   .hero-video { position: absolute; inset: 0; }
-  .hero-video video { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.12) saturate(1.2); }
+  .hero-video { background: #120a20; }
+  .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.12) saturate(1.2);
+    opacity: 0; transition: opacity .7s ease; }
+  .hero-video video.on { opacity: 1; }
   .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(18 10 32 / .35) 0%, rgb(18 10 32 / .55) 55%, rgb(18 10 32 / .85) 100%); }
   .has-video .hero-grid { grid-template-columns: 1fr; max-width: 760px; margin: 0; }
   .has-video .eyebrow { color: var(--mango); }
