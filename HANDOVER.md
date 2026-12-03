@@ -5,8 +5,8 @@ hands it over. You don't need to know how to code.
 
 ## What you're getting
 
-- **The code**: the GitHub repository `asghar04k/khokhar-lab-official` (Dr. Khokhar has write access).
-- **The hosting**: Vercel (free), project `khokhar-lab-official`. The live site
+- **The code**: the GitHub repository `jibrankhokhar-rgb/khokhar-lab-official`, owned by Dr. Khokhar.
+- **The hosting**: Dr. Khokhar's own Vercel account (free), project `khokhar-lab-official`. The live site
   (www.khokharlab.com) rebuilds by itself a minute after every change on GitHub.
 - **The words, people, papers and photos** sit in a few plain files in `src/data/`
   (see the table in `README.md`).
@@ -17,7 +17,7 @@ hands it over. You don't need to know how to code.
 
 1. Install Claude Code: https://claude.com/claude-code (desktop app or terminal).
 2. Install Node.js 20 or newer: https://nodejs.org
-3. Sign in to GitHub and get added as a collaborator on the repository.
+3. Sign in to GitHub and ask Dr. Khokhar to add you as a collaborator on the repository.
 4. In Claude Code, say: *"Clone the khokhar-lab-site repository from GitHub and open it."*
 
 **Every time you want a change:**
@@ -50,6 +50,6 @@ photo framing, privacy, check the build before pushing).
 ## Who to ask
 
 - Site owner: Dr. Jibran Khokhar
-- Website help: Asghar Khan
+- Website help: Asghar Khan (built the site; has moved on from the lab but still helps when asked)
 - Domain (khokharlab.com): GoDaddy, DNS pointed at Vercel
 - Original build: the Dopaminions MMS capstone group, Western University (2026)

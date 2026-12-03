@@ -90,8 +90,8 @@ npm run build    # check everything builds before pushing
 
 ## Hosting
 
-Live at **https://www.khokharlab.com**. The code is on GitHub (`asghar04k/khokhar-lab-official`)
-and hosted on Vercel (project `khokhar-lab-official`): every push to `main` goes live by itself
+Live at **https://www.khokharlab.com**. The code is on GitHub (`jibrankhokhar-rgb/khokhar-lab-official`)
+and hosted on Dr. Khokhar's Vercel account (project `khokhar-lab-official`): every push to `main` goes live by itself
 about a minute later, and other branches get a preview link. The domain is registered at GoDaddy,
 with its DNS pointed at Vercel.
 

@@ -3,12 +3,13 @@
 This is the official Khokhar Lab website ("The Lab of NODD", Western University), live at
 **https://www.khokharlab.com**. It is a static Astro site. It is looked after by two people:
 
-- **Dr. Jibran Khokhar** (lab PI, site owner): GitHub `jibrankhokhar-rgb`
-- **Asghar Khan** (built the site): GitHub `asghar04k`
+- **Dr. Jibran Khokhar** (lab PI, site owner): GitHub `jibrankhokhar-rgb`. He owns the code and the hosting.
+- **Asghar Khan** (built the site; has moved on from the lab but still helps when asked): GitHub
+  `asghar04k`, a collaborator on the repository.
 
-Neither of them wants to learn the code. Do the work for them, then explain what changed in
-plain words (no jargon, no file dumps). Both may be working on the site, so always start from
-the latest version (see "Every session" below).
+Dr. Khokhar doesn't want to learn the code. Do the work for them, then explain what changed in
+plain words (no jargon, no file dumps). Asghar or others in the lab may also be working on the site, so always start
+from the latest version (see "Every session" below).
 
 ## Every session
 
@@ -57,8 +58,9 @@ the latest version (see "Every session" below).
 
 ## Hosting (for reference)
 
-- Code: GitHub `asghar04k/khokhar-lab-official` (Dr. Khokhar is a collaborator with write access).
-- Hosting: Vercel project `khokhar-lab-official`. Every push to `main` deploys to production;
+- Code: GitHub `jibrankhokhar-rgb/khokhar-lab-official` (owned by Dr. Khokhar; it used to be
+  `asghar04k/khokhar-lab-official`, and that old address still redirects).
+- Hosting: Dr. Khokhar's own free Vercel account, project `khokhar-lab-official`. Every push to `main` deploys to production;
   other branches get preview links.
 - Domain: `khokharlab.com` is registered at GoDaddy. Its DNS points at Vercel
   (A `@` → 216.198.79.1, CNAME `www` → the value shown in Vercel → Project → Domains).
