@@ -78,12 +78,12 @@ export const approaches = [
   },
   {
     title: "Intravenous self-administration",
-    image: "",
+    image: "/images/research/iv-self-administration.jpg",
     text: "Animals learn to take a drug through an intravenous line by pressing a lever, the gold-standard model of drug-taking, relapse and motivation.",
   },
   {
     title: "Vapour self-administration",
-    image: "",
+    image: "/images/research/vapour-self-administration.jpg",
     text: "Animals choose to receive puffs of nicotine or cannabis vapour in our own exposure chambers, so we can study vaping the way people actually use it.",
   },
   {
@@ -98,7 +98,7 @@ export const approaches = [
   },
   {
     title: "Fibre photometry",
-    image: "",
+    image: "/images/research/fibre-photometry.jpg",
     text: "A thin optical fibre reads out fluorescent sensors in a chosen brain region, tracking neurotransmitter release and neural activity in real time during behaviour.",
   },
   {
@@ -113,7 +113,7 @@ export const approaches = [
   },
   {
     title: "MRI and MR spectroscopy",
-    image: "/images/research/mri-spectroscopy.png",
+    image: "/images/research/mri-scanner.jpg",
     text: "Pre-clinical functional connectivity and spectroscopy, including in awake rats, give us brain measures that can be compared directly with patient studies.",
   },
 ];
