@@ -80,7 +80,7 @@ const stats = [
       <div class="grid grid-4">
         {themes.map((t, i) => (
           <a class="theme card" href={`/research#theme-${i + 1}`}>
-            <img src={t.image} alt="" loading="lazy" />
+            <img src={t.homeImage ?? t.image} alt="" loading="lazy" />
             <div><span class="kicker">{t.kicker}</span><h3>{t.title}</h3></div>
           </a>
         ))}

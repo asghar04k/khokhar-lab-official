@@ -16,7 +16,8 @@ export const themes = [
   {
     title: "Schizophrenia and substance use",
     kicker: "Cracking the chicken-or-egg problem",
-    image: "/images/gallery/coronal-section.jpg",
+    image: "/images/research/schizophrenia-spectroscopy.png",
+    figure: true,
     summary:
       "People with schizophrenia use alcohol, nicotine and cannabis at much higher rates than everyone else. We test the idea that a shared problem in the brain's reward circuit drives both: it may push at-risk adolescents toward substances, and the substances may in turn bring on psychosis.",
     how: "We model genetic and early-life risk in rats (for example, neurodevelopmental lesion and maternal immune activation models), then measure drinking and drug-taking, record circuit activity with multi-electrode arrays, and image the same animals with functional MRI and MR spectroscopy. We also test whether drugs like clozapine change these circuits.",
@@ -31,6 +32,7 @@ export const themes = [
     kicker: "Why age and sex matter",
     image: "/images/research/vaping-brain-connectivity.jpg",
     figure: true, // a data figure: shown whole, without cropping or effects
+    homeImage: "/images/research/vaping-brain-networks.jpg", // simpler version for the home page card
     summary:
       "E-cigarettes and cannabis vapes reached teenagers faster than research could keep up. We study what vaped nicotine and cannabis, alone and together, do to the developing brain, and whether those changes last into adulthood.",
     how: "We built our own vapour exposure system (OpenVape) so we can deliver realistic doses of commercial e-liquids to adolescent and adult rats and mice. We then track reward learning, withdrawal, cognition and anxiety-like behaviour, and look at brain network connectivity with MRI.",
