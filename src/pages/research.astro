@@ -27,7 +27,7 @@ import FeaturedRing from "../components/FeaturedRing.astro";
   {themes.map((t, i) => (
     <section class:list={["block theme", { alt: i % 2 === 1 }]} id={`theme-${i + 1}`}>
       <div class="wrap theme-grid">
-        <div class="theme-img"><img src={t.image} alt="" loading="lazy" /></div>
+        <div class:list={["theme-img", { figure: t.figure }]}><img src={t.image} alt="" loading="lazy" /></div>
         <div>
           <span class="eyebrow">{t.kicker}</span>
           <h2>{t.title}</h2>
@@ -91,6 +91,9 @@ import FeaturedRing from "../components/FeaturedRing.astro";
   .theme-img { border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
   .theme-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 55%, color-mix(in srgb, var(--magenta) 35%, transparent)); }
   .theme-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; animation: drift 18s ease-in-out infinite alternate; }
+  .theme-img.figure { background: #fff; padding: 12px; }
+  .theme-img.figure::after { display: none; }
+  .theme-img.figure img { height: auto; aspect-ratio: auto; object-fit: contain; animation: none; }
   @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translate(-2%, -1%); } }
   .summary { font-size: 1.1rem; }
   .band { background: var(--surface-2); scroll-margin-top: 70px; }
