@@ -88,8 +88,8 @@ export const approaches = [
   },
   {
     title: "Chemogenetics",
-    image: "/images/research/chemogenetics.png",
-    text: "Designer receptors (DREADDs) let us switch specific brain circuits on or off and see how that changes substance use and mental-health-related behaviour. Figure: Addgene.",
+    image: "/images/research/schematic-chemogenetics.svg",
+    text: "Designer receptors (DREADDs) let us switch specific brain circuits on or off and see how that changes substance use and mental-health-related behaviour.",
   },
   {
     title: "Electrophysiology",
@@ -103,12 +103,12 @@ export const approaches = [
   },
   {
     title: "Calcium imaging",
-    image: "",
+    image: "/images/research/schematic-calcium-imaging.svg",
     text: "Imaging calcium signals lets us watch individual neurons fire, and see how drugs change the activity of whole populations of cells.",
   },
   {
     title: "RNA sequencing",
-    image: "",
+    image: "/images/research/schematic-rna-sequencing.svg",
     text: "Sequencing the RNA in brain tissue shows which genes are switched on or off, for example in Cadm2 knockout mice or after adolescent drug exposure.",
   },
   {
