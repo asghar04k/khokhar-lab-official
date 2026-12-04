@@ -19,6 +19,9 @@ export const site = {
   socials: {
     x: "https://x.com/JKhokharLab",
     xHandle: "@JKhokharLab",
+    // Dr. Khokhar's own account, listed at the bottom of every page
+    xPersonal: "https://x.com/drjkhokhar",
+    xPersonalHandle: "@drjkhokhar",
     // Add more when the lab has them, e.g.
     // instagram: "https://instagram.com/...",
     // bluesky: "https://bsky.app/profile/...",
