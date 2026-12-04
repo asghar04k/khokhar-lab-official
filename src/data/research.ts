@@ -42,7 +42,7 @@ export const themes = [
   {
     title: "Cannabis, genes and routes of use",
     kicker: "Vaping, edibles and vulnerability",
-    image: "/images/gallery/fluorescence-section.jpg",
+    image: "/images/research/cannabis-brain-section.jpg",
     summary:
       "How someone uses cannabis (smoked, vaped or eaten), how old they are, their sex and their genes all change its effects. We study each of these, from large human genetic studies to edible poisoning in rats and pets.",
     how: "We run genome-wide association studies with partners such as 23andMe and the All of Us program, then test top hits like CADM2 in knockout mice. In parallel we compare pharmacokinetics and behaviour after vaped versus edible cannabis, and study accidental cannabis poisoning.",

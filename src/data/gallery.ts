@@ -7,16 +7,12 @@
 // ─────────────────────────────────────────────────────────────
 
 export const gallery: { src: string; caption: string; album: string; video?: string }[] = [
-  { src: "/images/gallery/fluorescence-section.jpg", caption: "Fluorescence imaging of a brain section", album: "In the lab" },
   { src: "/images/gallery/fluorescence-scan-whole.jpg", caption: "Fluorescence scan of a full brain section", album: "In the lab" },
   { src: "/images/gallery/fluorescence-scan-hemisphere.jpg", caption: "Fluorescence scan of a brain hemisphere", album: "In the lab" },
   { src: "/images/gallery/coronal-section.jpg", caption: "A coronal rat brain section", album: "In the lab" },
   { src: "/images/gallery/microscope.jpg", caption: "Slide scanning on the microscope", album: "In the lab" },
   { src: "/images/gallery/stained-slides.jpg", caption: "Stained slides, ready for imaging", album: "In the lab" },
-  { src: "/images/gallery/brain-sections-screen.jpg", caption: "Reviewing serial brain sections", album: "In the lab" },
-  { src: "/images/gallery/brain-section-scope.jpg", caption: "Brain section under the scope", album: "In the lab" },
   { src: "/images/gallery/cryostat.jpg", caption: "Sectioning tissue on the cryostat", album: "In the lab" },
-  { src: "/images/gallery/western-blot.jpg", caption: "Western blot analysis", album: "In the lab" },
   { src: "/images/gallery/gel-tank.jpg", caption: "Running a gel", album: "In the lab" },
   { src: "/images/gallery/sample-box.jpg", caption: "Samples, labelled and stored", album: "In the lab" },
   { src: "/images/gallery/lab-space.jpg", caption: "Our lab space at Western", album: "In the lab" },
@@ -30,9 +26,7 @@ export const gallery: { src: string; caption: string; album: string; video?: str
   { src: "/images/gallery/lab-tank-assembly.jpg", video: "/videos/lab-tank-assembly.mp4", caption: "Putting a vapour tank together", album: "In the lab" },
   { src: "/images/gallery/lab-chambers.jpg", video: "/videos/lab-chambers.mp4", caption: "Inside the vapour exposure chambers", album: "In the lab" },
   { src: "/images/gallery/lab-hakan-setup.jpg", video: "/videos/lab-hakan-setup.mp4", caption: "Dr. Kayir setting up the chamber boxes", album: "In the lab" },
-  { src: "/images/gallery/lab-data-capture.jpg", video: "/videos/lab-data-capture.mp4", caption: "Recording a session on the acquisition software", album: "In the lab" },
   { src: "/images/gallery/lab-khokhar-monitor.jpg", video: "/videos/lab-khokhar-monitor.mp4", caption: "Watching the data come in", album: "In the lab" },
-  { src: "/images/gallery/lab-monitoring.jpg", video: "/videos/lab-monitoring.mp4", caption: "Keeping an eye on a live session", album: "In the lab" },
   { src: "/images/gallery/lab-watching.jpg", video: "/videos/lab-watching.mp4", caption: "Suited up in the research facility", album: "In the lab" },
   // ── Lab life (from #lab-outings on Slack) ──
   // From Rosa Cha on Slack, Nov 24 (a third photo, of a rat meme on a phone, left out: no animals)
